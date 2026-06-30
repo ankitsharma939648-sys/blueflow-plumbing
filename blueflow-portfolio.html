@@ -1,0 +1,2524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BlueFlow Plumbing — Website Portfolio & Design Case Study</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Print & Page Setup ─── */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+    @media print {
+      body { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      .page { page-break-after: always; break-after: page; }
+      .page:last-child { page-break-after: auto; }
+      .no-break { page-break-inside: avoid; break-inside: avoid; }
+    }
+    /* ─── Reset & Base ─── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { font-size: 15px; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: #f0f2f5;
+      color: #1a1a2e;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Outfit', 'Inter', system-ui, sans-serif;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+    }
+    a { color: #0B63CE; text-decoration: none; }
+
+    /* ─── Color Variables ─── */
+    :root {
+      --primary: #0B63CE;
+      --primary-dark: #094FA5;
+      --primary-light: #3A85DB;
+      --secondary: #1D9BF0;
+      --accent: #F97316;
+      --dark: #0F172A;
+      --dark-light: #1E293B;
+      --bg: #F8FAFC;
+      --gray-100: #F1F5F9;
+      --gray-200: #E2E8F0;
+      --gray-300: #CBD5E1;
+      --gray-400: #94A3B8;
+      --gray-500: #64748B;
+      --gray-600: #475569;
+      --gray-700: #334155;
+      --success: #22C55E;
+      --white: #FFFFFF;
+    }
+
+    /* ─── Page Container ─── */
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 20px auto;
+      background: var(--white);
+      box-shadow: 0 4px 30px rgba(0,0,0,0.08);
+      overflow: hidden;
+      position: relative;
+    }
+    .page-inner {
+      padding: 50px 55px;
+    }
+
+    /* ─── Cover Page ─── */
+    .cover {
+      background: linear-gradient(135deg, var(--dark) 0%, var(--dark-light) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      min-height: 297mm;
+      position: relative;
+      overflow: hidden;
+    }
+    .cover::before {
+      content: '';
+      position: absolute;
+      top: -30%;
+      right: -20%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(11,99,206,0.2) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .cover::after {
+      content: '';
+      position: absolute;
+      bottom: -20%;
+      left: -15%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(29,155,240,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .cover-content { position: relative; z-index: 1; padding: 60px; }
+    .cover-logo {
+      width: 80px;
+      height: 80px;
+      background: var(--primary);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 32px;
+      box-shadow: 0 8px 32px rgba(11,99,206,0.3);
+    }
+    .cover-logo svg { width: 48px; height: 48px; fill: white; }
+    .cover h1 {
+      font-size: 2.8rem;
+      color: var(--white);
+      margin-bottom: 8px;
+      letter-spacing: -0.03em;
+    }
+    .cover h1 span { color: var(--secondary); }
+    .cover .cover-subtitle {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.6);
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 48px;
+    }
+    .cover-divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      margin: 0 auto 48px;
+      border-radius: 3px;
+    }
+    .cover-doc-title {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+    .cover-doc-desc {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.5);
+      max-width: 420px;
+      margin: 0 auto 40px;
+      line-height: 1.6;
+    }
+    .cover-meta {
+      display: flex;
+      gap: 32px;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.35);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .cover-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 100px;
+      padding: 10px 24px;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 48px;
+    }
+    .cover-badge .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+
+    /* ─── Table of Contents ─── */
+    .toc-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--gray-200);
+      font-size: 0.95rem;
+    }
+    .toc-item:last-child { border-bottom: none; }
+    .toc-chapter {
+      font-weight: 700;
+      color: var(--dark);
+    }
+    .toc-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-right: 12px;
+    }
+    .toc-dots {
+      flex: 1;
+      border-bottom: 2px dotted var(--gray-300);
+      margin: 0 12px;
+      min-width: 40px;
+      align-self: flex-end;
+      margin-bottom: 5px;
+    }
+    .toc-page {
+      font-weight: 600;
+      color: var(--primary);
+      font-size: 0.9rem;
+    }
+
+    /* ─── Chapter Header ─── */
+    .chapter-header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      padding: 60px 55px;
+      margin: -50px -55px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .chapter-header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 400px;
+      height: 400px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 50%;
+    }
+    .chapter-number {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 12px;
+    }
+    .chapter-title {
+      font-size: 2rem;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .chapter-desc {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.7);
+      max-width: 500px;
+    }
+
+    /* ─── Section Headers ─── */
+    .section-title {
+      font-size: 1.4rem;
+      color: var(--dark);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title .icon-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 0.85rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .section-subtitle {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--secondary);
+      margin-bottom: 4px;
+    }
+    .section-desc {
+      font-size: 0.9rem;
+      color: var(--gray-500);
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    /* ─── Screenshot Container ─── */
+    .screenshot-container {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      margin: 20px 0;
+      background: var(--gray-100);
+      border: 1px solid var(--gray-200);
+    }
+    .screenshot-browser-bar {
+      background: var(--gray-100);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .browser-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    .browser-dot.red { background: #FF5F57; }
+    .browser-dot.yellow { background: #FEBC2E; }
+    .browser-dot.green { background: #28C840; }
+    .browser-url {
+      flex: 1;
+      background: var(--white);
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-size: 0.72rem;
+      color: var(--gray-500);
+      margin-left: 8px;
+      border: 1px solid var(--gray-200);
+    }
+    .screenshot-img {
+      width: 100%;
+      border-radius: 0;
+    }
+
+    /* ─── Mobile Frame ─── */
+    .mobile-frame {
+      display: inline-block;
+      background: var(--dark);
+      border-radius: 36px;
+      padding: 12px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.15);
+      max-width: 240px;
+    }
+    .mobile-frame .mobile-screen {
+      border-radius: 26px;
+      overflow: hidden;
+      max-height: 480px;
+    }
+    .mobile-frame .mobile-screen img {
+      border-radius: 0;
+      width: 100%;
+    }
+
+    /* ─── Info Cards ─── */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 20px 0;
+    }
+    .info-card {
+      background: var(--gray-100);
+      border-radius: 12px;
+      padding: 20px;
+      border: 1px solid var(--gray-200);
+    }
+    .info-card h4 {
+      font-size: 0.85rem;
+      color: var(--dark);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .info-card h4 .card-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--primary);
+      color: white;
+      font-size: 0.65rem;
+      font-weight: 800;
+    }
+    .info-card p, .info-card ul {
+      font-size: 0.8rem;
+      color: var(--gray-500);
+      line-height: 1.6;
+    }
+    .info-card ul { padding-left: 16px; }
+    .info-card li { margin-bottom: 4px; }
+
+    .info-card-full {
+      grid-column: 1 / -1;
+    }
+
+    /* ─── Tag Pills ─── */
+    .tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 100px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin: 2px 3px;
+    }
+    .tag-blue { background: rgba(11,99,206,0.1); color: var(--primary); }
+    .tag-orange { background: rgba(249,115,22,0.1); color: var(--accent); }
+    .tag-green { background: rgba(34,197,94,0.1); color: var(--success); }
+    .tag-dark { background: rgba(15,23,42,0.08); color: var(--dark); }
+
+    /* ─── Color Swatch ─── */
+    .color-swatches {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .swatch {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--gray-200);
+    }
+    .swatch-color {
+      height: 60px;
+    }
+    .swatch-info {
+      padding: 10px 12px;
+      background: white;
+    }
+    .swatch-name {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--dark);
+    }
+    .swatch-hex {
+      font-size: 0.7rem;
+      color: var(--gray-400);
+      font-family: 'SF Mono', 'Fira Code', monospace;
+    }
+
+    /* ─── Component Card ─── */
+    .component-card {
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: 14px;
+      padding: 24px;
+      margin: 16px 0;
+    }
+    .component-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .component-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+    .component-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+    .component-file {
+      font-size: 0.7rem;
+      color: var(--gray-400);
+      font-family: monospace;
+    }
+
+    /* ─── Stat Box ─── */
+    .stat-row {
+      display: flex;
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .stat-box {
+      flex: 1;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      color: white;
+    }
+    .stat-box .stat-value {
+      font-size: 1.8rem;
+      font-weight: 800;
+    }
+    .stat-box .stat-label {
+      font-size: 0.7rem;
+      opacity: 0.8;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: 2px;
+    }
+
+    /* ─── Highlight Box ─── */
+    .highlight-box {
+      background: linear-gradient(135deg, rgba(11,99,206,0.05) 0%, rgba(29,155,240,0.05) 100%);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 12px 12px 0;
+      padding: 20px 24px;
+      margin: 20px 0;
+    }
+    .highlight-box h4 {
+      font-size: 0.9rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .highlight-box p {
+      font-size: 0.85rem;
+      color: var(--gray-600);
+      line-height: 1.6;
+    }
+
+    /* ─── Table ─── */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.82rem;
+    }
+    .data-table th {
+      background: var(--gray-100);
+      padding: 10px 14px;
+      text-align: left;
+      font-weight: 600;
+      color: var(--dark);
+      border-bottom: 2px solid var(--gray-200);
+    }
+    .data-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--gray-200);
+      color: var(--gray-600);
+    }
+    .data-table tr:last-child td { border-bottom: none; }
+
+    /* ─── Code Block ─── */
+    .code-block {
+      background: var(--dark);
+      border-radius: 10px;
+      padding: 16px 20px;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      font-size: 0.75rem;
+      color: #E2E8F0;
+      line-height: 1.8;
+      overflow-x: auto;
+      margin: 12px 0;
+    }
+    .code-keyword { color: #C084FC; }
+    .code-string { color: #86EFAC; }
+    .code-comment { color: #64748B; }
+    .code-type { color: #67E8F9; }
+
+    /* ─── Utilities ─── */
+    .mt-8 { margin-top: 8px; }
+    .mt-16 { margin-top: 16px; }
+    .mt-24 { margin-top: 24px; }
+    .mt-32 { margin-top: 32px; }
+    .mb-8 { margin-bottom: 8px; }
+    .mb-16 { margin-bottom: 16px; }
+    .mb-24 { margin-bottom: 24px; }
+    .mb-32 { margin-bottom: 32px; }
+    .flex { display: flex; }
+    .gap-16 { gap: 16px; }
+    .gap-24 { gap: 24px; }
+    .items-center { align-items: center; }
+    .text-sm { font-size: 0.85rem; }
+    .text-xs { font-size: 0.75rem; }
+    .text-gray { color: var(--gray-500); }
+    .fw-600 { font-weight: 600; }
+    .fw-700 { font-weight: 700; }
+
+    .screenshots-duo {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+      align-items: start;
+      margin: 20px 0;
+    }
+
+    /* ─── Footer ─── */
+    .page-footer {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 16px 55px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.65rem;
+      color: var(--gray-400);
+      border-top: 1px solid var(--gray-200);
+    }
+
+    /* ─── Divider ─── */
+    .divider {
+      height: 1px;
+      background: var(--gray-200);
+      margin: 24px 0;
+    }
+    .divider-gradient {
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+      border-radius: 3px;
+      margin: 24px 0;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- COVER PAGE -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="page cover">
+  <div class="cover-content">
+    <div class="cover-logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
+    </div>
+    <h1>Blue<span>Flow</span></h1>
+    <p class="cover-subtitle">Plumbing</p>
+    <div class="cover-divider"></div>
+    <div class="cover-badge">
+      <span class="dot"></span>
+      Website Portfolio & Design Case Study
+    </div>
+    <p class="cover-doc-title">Professional Website Portfolio</p>
+    <p class="cover-doc-desc">A comprehensive analysis of the BlueFlow Plumbing website — architecture, design system, user experience, conversion strategy, and technical implementation.</p>
+    <div class="cover-meta">
+      <span>Date: June 2026</span>
+      <span>Version 1.0</span>
+      <span>Dallas, Texas</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- TABLE OF CONTENTS -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-inner">
+    <p class="section-subtitle">Overview</p>
+    <h2 style="font-size:1.8rem; margin-bottom: 32px;">Table of Contents</h2>
+    <div class="divider-gradient"></div>
+
+    <div class="toc-item">
+      <span><span class="toc-number">1</span><span class="toc-chapter">Project Overview</span></span>
+      <span class="toc-dots"></span><span class="toc-page">3</span>
+    </div>
+    <div class="toc-item">
+      <span><span class="toc-number">2</span><span class="toc-chapter">Homepage Deep Dive</span></span>
+      <span class="toc-dots"></span><span class="toc-page">5</span>
+    </div>
+    <div class="toc-item">
+      <span><span class="toc-number">3</span><span class="toc-chapter">Services Pages</span></span>
+      <span class="toc-dots"></span><span class="toc-page">12</span>
+    </div>
+    <div class="toc-item">
+      <span><span class="toc-number">4</span><span class="toc-chapter">About Page</span></span>
+      <span class="toc-dots"></span><span class="toc-page">16</span>
+    </div>
+    <div class="toc-item">
+      <span><span class="toc-number">5</span><span class="toc-chapter">Contact Page</span></span>
+      <span class="toc-dots"></span><span class="toc-page">18</span>
+    </div>
+    <div class="toc-item">
+      <span><span class="toc-number">6</span><span class="toc-chapter">Shared Components</span></span>
+      <span class="toc-dots"></span><span class="toc-page">20</span>
+    </div>
+    <div class="toc-item">
+      <span><span class="toc-number">7</span><span class="toc-chapter">Design System</span></span>
+      <span class="toc-dots"></span><span class="toc-page">24</span>
+    </div>
+    <div class="toc-item">
+      <span><span class="toc-number">8</span><span class="toc-chapter">Responsive Design</span></span>
+      <span class="toc-dots"></span><span class="toc-page">27</span>
+    </div>
+    <div class="toc-item">
+      <span><span class="toc-number">9</span><span class="toc-chapter">Technical Highlights</span></span>
+      <span class="toc-dots"></span><span class="toc-page">29</span>
+    </div>
+    <div class="toc-item">
+      <span><span class="toc-number">10</span><span class="toc-chapter">Performance & Optimization</span></span>
+      <span class="toc-dots"></span><span class="toc-page">32</span>
+    </div>
+    <div class="toc-item">
+      <span><span class="toc-number">11</span><span class="toc-chapter">Conversion Strategy</span></span>
+      <span class="toc-dots"></span><span class="toc-page">34</span>
+    </div>
+    <div class="toc-item">
+      <span><span class="toc-number">12</span><span class="toc-chapter">Final Showcase</span></span>
+      <span class="toc-dots"></span><span class="toc-page">36</span>
+    </div>
+
+    <div class="divider" style="margin-top:40px;"></div>
+    <div class="stat-row">
+      <div class="stat-box">
+        <div class="stat-value">15+</div>
+        <div class="stat-label">Pages</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value">30+</div>
+        <div class="stat-label">Components</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value">8</div>
+        <div class="stat-label">Services</div>
+      </div>
+      <div class="stat-box" style="background: linear-gradient(135deg, var(--accent), #FB923C);">
+        <div class="stat-value">100%</div>
+        <div class="stat-label">Responsive</div>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>BlueFlow Plumbing — Website Portfolio</span>
+    <span>Page 2</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- CHAPTER 1: PROJECT OVERVIEW -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-inner">
+    <div class="chapter-header">
+      <p class="chapter-number">Chapter 01</p>
+      <h2 class="chapter-title">Project Overview</h2>
+      <p class="chapter-desc">Business context, goals, target audience, and technical foundation of the BlueFlow Plumbing website.</p>
+    </div>
+
+    <p class="section-subtitle">The Client</p>
+    <h3 class="section-title">BlueFlow Plumbing — Dallas, TX</h3>
+    <p class="section-desc">BlueFlow Plumbing is a premier plumbing company serving the Dallas-Fort Worth Metroplex with over 15 years of experience, 35+ licensed plumbers, and 12,500+ completed projects. The company offers comprehensive residential and commercial plumbing services including drain cleaning, water heater installation, leak detection, pipe repair, emergency plumbing, toilet repair, kitchen plumbing, and bathroom plumbing.</p>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <h4><span class="card-icon">🎯</span> Business Goals</h4>
+        <ul>
+          <li>Generate qualified leads through organic search</li>
+          <li>Establish trust and credibility with Dallas homeowners</li>
+          <li>Enable easy contact via phone and forms</li>
+          <li>Rank for local plumbing keywords in DFW</li>
+          <li>Convert visitors into booked service appointments</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h4><span class="card-icon">👥</span> Target Audience</h4>
+        <ul>
+          <li>Dallas-Fort Worth homeowners (primary)</li>
+          <li>Property managers with multiple units</li>
+          <li>Commercial property owners</li>
+          <li>Emergency plumbing seekers (24/7)</li>
+          <li>Users comparing plumbing service providers</li>
+        </ul>
+      </div>
+      <div class="info-card info-card-full">
+        <h4><span class="card-icon">⚙️</span> Tech Stack</h4>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+          <span class="tag tag-blue">Next.js 16</span>
+          <span class="tag tag-blue">React 19</span>
+          <span class="tag tag-blue">TypeScript</span>
+          <span class="tag tag-blue">Tailwind CSS 4</span>
+          <span class="tag tag-orange">Framer Motion</span>
+          <span class="tag tag-green">Lucide React Icons</span>
+          <span class="tag tag-dark">App Router</span>
+          <span class="tag tag-dark">SSR/SSG</span>
+          <span class="tag tag-green">SEO Optimized</span>
+          <span class="tag tag-orange">JSON-LD Schema</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <h4>💡 Design Philosophy</h4>
+      <p>The website follows a trust-first design philosophy — every element is designed to build credibility, reduce anxiety, and make it effortless for visitors to take action. The blue color palette evokes reliability and professionalism, while strategic orange accent CTAs create urgency without being aggressive. Typography uses Outfit for headings (warmth, approachability) and Inter for body text (maximum readability).</p>
+    </div>
+
+    <p class="section-subtitle mt-24">Service Areas</p>
+    <h3 class="section-title" style="font-size:1.1rem;">16 Cities Across Dallas-Fort Worth</h3>
+    <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:12px;">
+      <span class="tag tag-blue">Dallas</span>
+      <span class="tag tag-blue">Fort Worth</span>
+      <span class="tag tag-blue">Arlington</span>
+      <span class="tag tag-blue">Plano</span>
+      <span class="tag tag-blue">Irving</span>
+      <span class="tag tag-blue">Garland</span>
+      <span class="tag tag-blue">McKinney</span>
+      <span class="tag tag-blue">Frisco</span>
+      <span class="tag tag-blue">Grand Prairie</span>
+      <span class="tag tag-blue">Mesquite</span>
+      <span class="tag tag-blue">Carrollton</span>
+      <span class="tag tag-blue">Richardson</span>
+      <span class="tag tag-blue">Lewisville</span>
+      <span class="tag tag-blue">Allen</span>
+      <span class="tag tag-blue">Denton</span>
+      <span class="tag tag-blue">Flower Mound</span>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>BlueFlow Plumbing — Website Portfolio</span>
+    <span>Page 3</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- CHAPTER 1 continued: Site Architecture -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-inner">
+    <p class="section-subtitle">Architecture</p>
+    <h3 class="section-title">Site Map & Page Structure</h3>
+    <p class="section-desc">The website is organized for maximum SEO value and user navigation efficiency. Every page is statically generated at build time for optimal performance.</p>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Page</th>
+          <th>Route</th>
+          <th>Type</th>
+          <th>Key Sections</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Homepage</strong></td><td>/</td><td>Static</td><td>Hero, Services, Why Us, Stats, Projects, Testimonials, FAQ, CTA</td></tr>
+        <tr><td><strong>About</strong></td><td>/about</td><td>Static</td><td>Story, Mission, Timeline, Certifications, Trust</td></tr>
+        <tr><td><strong>Services Hub</strong></td><td>/services</td><td>Static</td><td>Services Grid, Emergency CTA, Contact Banner</td></tr>
+        <tr><td><strong>Drain Cleaning</strong></td><td>/services/drain-cleaning</td><td>SSG</td><td>Hero, Details, Process, FAQ, CTA</td></tr>
+        <tr><td><strong>Water Heater</strong></td><td>/services/water-heater-installation</td><td>SSG</td><td>Same structure</td></tr>
+        <tr><td><strong>Leak Detection</strong></td><td>/services/leak-detection</td><td>SSG</td><td>Same structure</td></tr>
+        <tr><td><strong>Pipe Repair</strong></td><td>/services/pipe-repair</td><td>SSG</td><td>Same structure</td></tr>
+        <tr><td><strong>Emergency</strong></td><td>/services/emergency-plumbing</td><td>SSG</td><td>Same structure</td></tr>
+        <tr><td><strong>Toilet Repair</strong></td><td>/services/toilet-repair</td><td>SSG</td><td>Same structure</td></tr>
+        <tr><td><strong>Kitchen</strong></td><td>/services/kitchen-plumbing</td><td>SSG</td><td>Same structure</td></tr>
+        <tr><td><strong>Bathroom</strong></td><td>/services/bathroom-plumbing</td><td>SSG</td><td>Same structure</td></tr>
+        <tr><td><strong>Contact</strong></td><td>/contact</td><td>Static</td><td>Form, Contact Info, Service Areas, Emergency CTA</td></tr>
+        <tr><td><strong>Privacy</strong></td><td>/privacy</td><td>Static</td><td>Legal content</td></tr>
+        <tr><td><strong>Terms</strong></td><td>/terms</td><td>Static</td><td>Legal content</td></tr>
+        <tr><td><strong>Sitemap</strong></td><td>/sitemap</td><td>Static</td><td>All page links</td></tr>
+      </tbody>
+    </table>
+
+    <div class="highlight-box">
+      <h4>🏗️ Component Architecture</h4>
+      <p>The codebase follows a clean 3-tier component structure: <strong>Layout Components</strong> (Navbar, Footer, EmergencyBanner, FloatingButtons, MobileNav), <strong>Section Components</strong> (25 page sections like Hero, ServicesPreview, WhyChooseUs, etc.), and <strong>UI Components</strong> (9 reusable primitives — Button, Card, Badge, Accordion, Breadcrumb, Container, Counter, SectionHeader, StarRating).</p>
+    </div>
+
+    <p class="section-subtitle mt-24">File Structure</p>
+    <div class="code-block">
+<span class="code-comment">// src/ directory structure</span>
+├── app/
+│   ├── layout.tsx         <span class="code-comment">// Root layout w/ Navbar, Footer, Schema</span>
+│   ├── page.tsx           <span class="code-comment">// Homepage (13 sections)</span>
+│   ├── about/page.tsx     <span class="code-comment">// About page (8 sections)</span>
+│   ├── contact/page.tsx   <span class="code-comment">// Contact page (5 sections)</span>
+│   ├── services/
+│   │   ├── page.tsx       <span class="code-comment">// Services listing</span>
+│   │   └── [slug]/page.tsx <span class="code-comment">// Dynamic service pages (×8)</span>
+│   ├── privacy/page.tsx
+│   ├── terms/page.tsx
+│   └── sitemap/page.tsx
+├── components/
+│   ├── layout/ (5 files)  <span class="code-comment">// Global layout components</span>
+│   ├── sections/ (25 files) <span class="code-comment">// Page section components</span>
+│   └── ui/ (9 files)      <span class="code-comment">// Reusable UI primitives</span>
+├── data/ (5 files)        <span class="code-comment">// Content & configuration</span>
+└── types/ (1 file)        <span class="code-comment">// TypeScript interfaces</span>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>BlueFlow Plumbing — Website Portfolio</span>
+    <span>Page 4</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- CHAPTER 2: HOMEPAGE DEEP DIVE -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-inner">
+    <div class="chapter-header">
+      <p class="chapter-number">Chapter 02</p>
+      <h2 class="chapter-title">Homepage Deep Dive</h2>
+      <p class="chapter-desc">Comprehensive breakdown of every section on the homepage — the primary entry point and highest-converting page.</p>
+    </div>
+
+    <p class="section-desc">The homepage features 13 carefully orchestrated sections designed to take visitors on a journey from awareness to action. Each section builds on the previous one, establishing trust, demonstrating expertise, and reducing friction to conversion.</p>
+
+    <div class="screenshot-container">
+      <div class="screenshot-browser-bar">
+        <span class="browser-dot red"></span>
+        <span class="browser-dot yellow"></span>
+        <span class="browser-dot green"></span>
+        <span class="browser-url">🔒 blueflowplumbing.com</span>
+      </div>
+      <img src="portfolio-screenshots/homepage-desktop-fold.png" alt="BlueFlow Homepage - Above the Fold" class="screenshot-img" />
+    </div>
+    <p class="text-xs text-gray" style="text-align:center; margin-top:8px;">Homepage — Above the Fold (Desktop 1920×1080)</p>
+
+    <div class="divider"></div>
+
+    <!-- Section 1: Emergency Banner -->
+    <div class="component-card">
+      <div class="component-header">
+        <div class="component-icon">🚨</div>
+        <div>
+          <p class="component-name">Emergency Top Bar</p>
+          <p class="component-file">components/layout/EmergencyBanner.tsx</p>
+        </div>
+      </div>
+      <p class="text-sm text-gray mb-16">A persistent orange banner anchored at the very top of the viewport, communicating 24/7 emergency availability with a one-tap call button.</p>
+      <div class="info-grid">
+        <div class="info-card">
+          <h4>Purpose & Features</h4>
+          <ul>
+            <li>Creates immediate awareness of emergency services</li>
+            <li>Orange background creates urgency (highest-visibility color)</li>
+            <li>Pulsing siren icon draws attention</li>
+            <li>One-tap "Call Now" button (tel: link)</li>
+            <li>Responsive: abbreviated text on mobile</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4>UX & Business Value</h4>
+          <ul>
+            <li><strong>User:</strong> Instant access to emergency help</li>
+            <li><strong>Business:</strong> Captures high-intent emergency leads</li>
+            <li><strong>Conversion:</strong> Reduces call-to-action friction</li>
+            <li><strong>SEO:</strong> Reinforces "24/7 emergency plumber" keywords</li>
+            <li><strong>A11y:</strong> role="banner", aria-label, semantic markup</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>BlueFlow Plumbing — Website Portfolio</span>
+    <span>Page 5</span>
+  </div>
+</div>
+
+<!-- HOMEPAGE continued: Navbar + Hero -->
+<div class="page">
+  <div class="page-inner">
+    <!-- Section 2: Sticky Navigation -->
+    <div class="component-card">
+      <div class="component-header">
+        <div class="component-icon">🧭</div>
+        <div>
+          <p class="component-name">Sticky Navigation Bar</p>
+          <p class="component-file">components/layout/Navbar.tsx</p>
+        </div>
+      </div>
+      <p class="text-sm text-gray mb-16">A fixed navigation bar that transforms on scroll — transparent with white text initially, then solid white with a blur backdrop after scrolling past 5px. Includes logo, nav links, phone number, and accent-colored CTA.</p>
+      <div class="info-grid">
+        <div class="info-card">
+          <h4>Features</h4>
+          <ul>
+            <li>Fixed positioning with z-index 50</li>
+            <li>Scroll-triggered glassmorphism transition</li>
+            <li>Transparent → white background on scroll</li>
+            <li>Animated entrance (slides down from -100px)</li>
+            <li>Framer Motion spring animation</li>
+            <li>Orange "Get Free Estimate" CTA button</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4>Responsive Behavior</h4>
+          <ul>
+            <li><strong>Desktop (lg+):</strong> Full horizontal nav + phone + CTA</li>
+            <li><strong>Mobile:</strong> Logo + hamburger menu toggle</li>
+            <li>Mobile menu: Slide-in panel from right</li>
+            <li>Body scroll lock when mobile nav is open</li>
+            <li>Spring-animated mobile panel (damping: 25)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="highlight-box" style="margin-top:12px;">
+        <h4>🔄 Scroll State Logic</h4>
+        <p>Uses <code>useEffect</code> with passive scroll listener to toggle <code>isScrolled</code> state at 5px threshold. When unscrolled over the hero: transparent background, white text, glass border. When scrolled: white/95 background, dark text, shadow, blur backdrop. The navbar repositions from <code>top: 44px</code> (below emergency banner) to <code>top: 0</code> when scrolled.</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Section 3: Hero -->
+    <div class="component-card">
+      <div class="component-header">
+        <div class="component-icon">⭐</div>
+        <div>
+          <p class="component-name">Hero Section</p>
+          <p class="component-file">components/sections/Hero.tsx</p>
+        </div>
+      </div>
+      <p class="text-sm text-gray mb-16">A full-viewport hero section with layered gradient backgrounds, subtle grid pattern overlay, animated entry, emergency badge, two-button CTA, and four trust badges. The visual centerpiece of the website.</p>
+      <div class="info-grid">
+        <div class="info-card">
+          <h4>Visual Layers (bottom to top)</h4>
+          <ul>
+            <li>Base: Blue gradient background (#0B63CE → #1D9BF0)</li>
+            <li>Photo overlay at 20% opacity (blurred plumbing image)</li>
+            <li>Gradient overlay at 95-85% opacity</li>
+            <li>Grid pattern with radial mask</li>
+            <li>Radial glow (decorative blur)</li>
+            <li>Content: Badge → H1 → Subtitle → CTAs → Trust badges</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4>Conversion Elements</h4>
+          <ul>
+            <li><strong>Emergency Badge:</strong> Green pulse dot + "24/7 Emergency"</li>
+            <li><strong>H1:</strong> "Dallas's Premium Plumbing Experts"</li>
+            <li><strong>Primary CTA:</strong> "Call Now: (214) 555-0198" (orange)</li>
+            <li><strong>Secondary CTA:</strong> "Request Service" (white)</li>
+            <li><strong>Trust Badges:</strong> Licensed, 4.9★, 30-Min, 15+ Years</li>
+          </ul>
+        </div>
+        <div class="info-card info-card-full">
+          <h4>Animation Sequence (Framer Motion)</h4>
+          <p>Content animates in sequentially: Badge (0s) → H1 (0.1s) → Subtitle (0.2s) → CTAs (0.3s) → Trust badges (0.4s). Each element slides up 30px and fades in over 0.6s. The phone icon on the CTA button has a continuous bounce animation. Bottom SVG wave divider creates smooth transition to next section.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>BlueFlow Plumbing — Website Portfolio</span>
+    <span>Page 6</span>
+  </div>
+</div>
+
+<!-- HOMEPAGE continued: Services + Why Choose Us + Stats -->
+<div class="page">
+  <div class="page-inner">
+    <!-- Section 4: Services Preview -->
+    <div class="component-card">
+      <div class="component-header">
+        <div class="component-icon">🔧</div>
+        <div>
+          <p class="component-name">Services Preview Grid</p>
+          <p class="component-file">components/sections/ServicesPreview.tsx</p>
+        </div>
+      </div>
+      <p class="text-sm text-gray mb-16">An 8-card grid showcasing all plumbing services with icons, descriptions, and "Learn More" links. Each card features hover interactions with icon color inversion and elevation change.</p>
+      <div class="info-grid">
+        <div class="info-card">
+          <h4>Design & Layout</h4>
+          <ul>
+            <li>4-column grid (lg), 2-col (sm), 1-col (mobile)</li>
+            <li>White cards with rounded-2xl corners</li>
+            <li>Custom card shadow + hover elevation</li>
+            <li>Icon: Blue/10 bg → solid blue on hover</li>
+            <li>Staggered scroll-triggered animation (50ms delay)</li>
+            <li>Each card links to its service detail page</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4>Services Shown</h4>
+          <ul>
+            <li>🌊 Drain Cleaning</li>
+            <li>🔥 Water Heater Installation</li>
+            <li>🔍 Leak Detection</li>
+            <li>🔧 Pipe Repair</li>
+            <li>🚨 Emergency Plumbing</li>
+            <li>🛁 Toilet Repair</li>
+            <li>👨‍🍳 Kitchen Plumbing</li>
+            <li>🚿 Bathroom Plumbing</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Section 5: Why Choose Us -->
+    <div class="component-card">
+      <div class="component-header">
+        <div class="component-icon">✅</div>
+        <div>
+          <p class="component-name">Why Choose Us</p>
+          <p class="component-file">components/sections/WhyChooseUs.tsx</p>
+        </div>
+      </div>
+      <p class="text-sm text-gray mb-16">Six differentiator cards in a 3-column grid, each with an icon, title, and description. Reinforces trust and establishes competitive advantages.</p>
+      <div class="info-grid">
+        <div class="info-card">
+          <h4>Differentiators</h4>
+          <ul>
+            <li>🛡️ Licensed & Insured — TX license + full insurance</li>
+            <li>⏰ On-Time, Every Time — Guaranteed windows</li>
+            <li>🏆 Quality Guaranteed — Comprehensive warranty</li>
+            <li>💰 Upfront Pricing — Zero hidden fees</li>
+            <li>👍 4.9★ Google Rating — 500+ reviews</li>
+            <li>🎧 24/7 Support — Around-the-clock availability</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4>UX & Business Impact</h4>
+          <ul>
+            <li><strong>UX:</strong> Addresses top customer concerns</li>
+            <li><strong>Business:</strong> Reduces objections to booking</li>
+            <li><strong>Design:</strong> Center-aligned with icon hover effect</li>
+            <li><strong>Animation:</strong> Scroll-triggered stagger (70ms)</li>
+            <li><strong>Background:</strong> White (contrast with #F8FAFC)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Section 6: Stats -->
+    <div class="component-card">
+      <div class="component-header">
+        <div class="component-icon">📊</div>
+        <div>
+          <p class="component-name">Statistics Counter Section</p>
+          <p class="component-file">components/sections/StatsSection.tsx</p>
+        </div>
+      </div>
+      <p class="text-sm text-gray mb-16">Dark gradient section with four animated counters that count up when scrolled into view. Creates a powerful credibility moment with concrete numbers.</p>
+      <div class="stat-row">
+        <div class="stat-box"><div class="stat-value">15+</div><div class="stat-label">Years Experience</div></div>
+        <div class="stat-box"><div class="stat-value">12,500+</div><div class="stat-label">Projects Done</div></div>
+        <div class="stat-box"><div class="stat-value">8,700+</div><div class="stat-label">Happy Customers</div></div>
+        <div class="stat-box" style="background: linear-gradient(135deg, var(--accent), #FB923C);"><div class="stat-value">4.9★</div><div class="stat-label">Google Rating</div></div>
+      </div>
+      <p class="text-xs text-gray">Uses a custom Counter component with IntersectionObserver to trigger count-up animation when the section enters the viewport. Dark gradient background with decorative blurred orbs creates visual contrast.</p>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>BlueFlow Plumbing — Website Portfolio</span>
+    <span>Page 7</span>
+  </div>
+</div>
+
+<!-- HOMEPAGE continued: Projects, Testimonials, Emergency CTA -->
+<div class="page">
+  <div class="page-inner">
+    <!-- Section 7: Projects Showcase -->
+    <div class="component-card">
+      <div class="component-header">
+        <div class="component-icon">🏗️</div>
+        <div>
+          <p class="component-name">Recent Projects Showcase</p>
+          <p class="component-file">components/sections/ProjectsShowcase.tsx</p>
+        </div>
+      </div>
+      <p class="text-sm text-gray mb-16">A 4-column image gallery showcasing recent plumbing projects with before/after images, category tags, and hover-reveal descriptions.</p>
+      <div class="info-grid">
+        <div class="info-card">
+          <h4>Projects Featured</h4>
+          <ul>
+            <li>Complete Kitchen Remodel Plumbing</li>
+            <li>Tankless Water Heater Upgrade</li>
+            <li>Emergency Sewer Line Repair</li>
+            <li>Luxury Bathroom Plumbing</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4>Interaction Design</h4>
+          <ul>
+            <li>Fixed 280px height cards with fill images</li>
+            <li>Deep gradient overlay for text readability</li>
+            <li>Orange category tag badge</li>
+            <li>Hover: scale(1.05) image zoom + description reveal</li>
+            <li>Next.js Image with responsive sizes</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Section 8: Testimonials -->
+    <div class="component-card">
+      <div class="component-header">
+        <div class="component-icon">💬</div>
+        <div>
+          <p class="component-name">Customer Testimonials</p>
+          <p class="component-file">components/sections/TestimonialsSection.tsx</p>
+        </div>
+      </div>
+      <p class="text-sm text-gray mb-16">A 3-column grid of 6 testimonial cards with avatar initials, star ratings, review text, location, and service tags. Followed by a Google Reviews aggregate badge.</p>
+      <div class="info-grid">
+        <div class="info-card">
+          <h4>Card Anatomy</h4>
+          <ul>
+            <li>Avatar circle (initials) + name + location</li>
+            <li>Quote icon (decorative, 15% opacity)</li>
+            <li>StarRating component (5-star visual)</li>
+            <li>Date stamp (e.g., "March 2024")</li>
+            <li>Review text (flex-1 for even heights)</li>
+            <li>Service tag pill (blue, bottom border)</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4>Trust Signals</h4>
+          <ul>
+            <li>Real-sounding names and locations</li>
+            <li>Specific service mentions (social proof)</li>
+            <li>4.9/5 aggregate Google rating badge</li>
+            <li>"Based on 500+ Google Reviews" credibility</li>
+            <li>Hover elevation + shadow for interactivity</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Section 9: Emergency CTA -->
+    <div class="component-card">
+      <div class="component-header">
+        <div class="component-icon">🚨</div>
+        <div>
+          <p class="component-name">Emergency CTA Section</p>
+          <p class="component-file">components/sections/EmergencyCTA.tsx</p>
+        </div>
+      </div>
+      <p class="text-sm text-gray mb-16">Full-width blue gradient CTA reinforcing 24/7 emergency availability with a bold headline, supporting copy, and dual action buttons.</p>
+      <div class="info-grid">
+        <div class="info-card info-card-full">
+          <h4>Conversion Strategy</h4>
+          <p><strong>Headline:</strong> "Plumbing Emergency? We'll Be There in 30 Minutes or Less" — addresses specific pain point with a concrete promise. <strong>CTAs:</strong> Primary orange "Call Now" button + secondary white "Learn About Emergency Services" button. <strong>Design:</strong> Blue gradient matches hero for visual consistency. Decorative blur orbs add depth without distraction. Pulsing siren icon creates urgency. "No overtime charges, ever" — addresses price anxiety.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>BlueFlow Plumbing — Website Portfolio</span>
+    <span>Page 8</span>
+  </div>
+</div>
+
+<!-- HOMEPAGE continued: FAQ, Tips, Financing, Warranty -->
+<div class="page">
+  <div class="page-inner">
+    <!-- Section 10: FAQ -->
+    <div class="component-card">
+      <div class="component-header">
+        <div class="component-icon">❓</div>
+        <div>
+          <p class="component-name">FAQ Section</p>
+          <p class="component-file">components/sections/FAQSection.tsx + ui/Accordion.tsx</p>
+        </div>
+      </div>
+      <p class="text-sm text-gray mb-16">Eight common plumbing questions displayed in an animated accordion. Uses a reusable Accordion UI component with single-open behavior and animated expand/collapse.</p>
+      <div class="info-grid">
+        <div class="info-card">
+          <h4>Questions Covered</h4>
+          <ul>
+            <li>Emergency response time</li>
+            <li>Licensing and insurance</li>
+            <li>Free estimates</li>
+            <li>Service areas (DFW cities)</li>
+            <li>Financing options</li>
+            <li>Warranty coverage</li>
+            <li>Drain prevention tips</li>
+            <li>Home warranty compatibility</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4>Technical Details</h4>
+          <ul>
+            <li>Single-open accordion (one at a time)</li>
+            <li>AnimatePresence for smooth expand/collapse</li>
+            <li>Chevron rotation animation (0° ↔ 180°)</li>
+            <li>ARIA: expanded, controls, labelledby</li>
+            <li>First FAQ open by default</li>
+            <li>SEO: FAQ JSON-LD schema on service pages</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Section 11: Tips -->
+    <div class="component-card">
+      <div class="component-header">
+        <div class="component-icon">📝</div>
+        <div>
+          <p class="component-name">Expert Tips & Blog Preview</p>
+          <p class="component-file">components/sections/TipsSection.tsx</p>
+        </div>
+      </div>
+      <p class="text-sm text-gray mb-16">Three blog-style article cards with cover images, dates, read times, excerpts, and "Read More" links. Serves as a content marketing preview and SEO signal.</p>
+      <div class="info-grid">
+        <div class="info-card info-card-full">
+          <h4>Articles Featured</h4>
+          <p>1. "5 Signs You Need to Replace Your Water Heater" (4 min) · 2. "How to Prevent Frozen Pipes This Winter" (3 min) · 3. "The Ultimate Guide to Choosing a Kitchen Faucet" (5 min). Each card uses Next.js Image with cover images, hover zoom effect (scale 1.05), and -translate-y-1 elevation on hover.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Section 12: Financing -->
+    <div class="component-card">
+      <div class="component-header">
+        <div class="component-icon">💳</div>
+        <div>
+          <p class="component-name">Financing Options</p>
+          <p class="component-file">components/sections/FinancingSection.tsx</p>
+        </div>
+      </div>
+      <p class="text-sm text-gray mb-16">Two-column layout with financing details on the left and a dark CTA card on the right. Addresses budget concerns that prevent customers from booking larger projects.</p>
+      <div class="info-grid">
+        <div class="info-card">
+          <h4>Financing Plans</h4>
+          <ul>
+            <li>0% Interest for 12 Months (over $1,000)</li>
+            <li>Flexible Monthly Payments</li>
+            <li>Quick & Easy Approval (no credit impact)</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4>Dark CTA Card</h4>
+          <ul>
+            <li>Gradient background (#0F172A → #1E293B)</li>
+            <li>Credit card icon in glass container</li>
+            <li>"Apply in Minutes" headline</li>
+            <li>Orange "Ask About Financing" button</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Section 13: Warranty -->
+    <div class="component-card">
+      <div class="component-header">
+        <div class="component-icon">🛡️</div>
+        <div>
+          <p class="component-name">Warranty Guarantee</p>
+          <p class="component-file">components/sections/WarrantySection.tsx</p>
+        </div>
+      </div>
+      <p class="text-sm text-gray">Three warranty cards: 1-Year Labor Warranty (repairs), 2-Year Installation Warranty (new installs + manufacturer), and 100% Satisfaction Guarantee. Each card has a shield icon and center-aligned layout. Reinforces trust before the final CTA sections.</p>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>BlueFlow Plumbing — Website Portfolio</span>
+    <span>Page 9</span>
+  </div>
+</div>
+
+<!-- HOMEPAGE continued: Free Estimate, Newsletter, Footer -->
+<div class="page">
+  <div class="page-inner">
+    <!-- Section 14: Free Estimate -->
+    <div class="component-card">
+      <div class="component-header">
+        <div class="component-icon">📋</div>
+        <div>
+          <p class="component-name">Free Estimate Form (Homepage CTA)</p>
+          <p class="component-file">components/sections/FreeEstimate.tsx</p>
+        </div>
+      </div>
+      <p class="text-sm text-gray mb-16">A two-column conversion section: persuasive copy + checklist on the left, and a lead capture form on the right. This is the primary conversion point of the homepage.</p>
+      <div class="info-grid">
+        <div class="info-card">
+          <h4>Left Column — Persuasion</h4>
+          <ul>
+            <li>"Get Your Free Plumbing Estimate Today" headline</li>
+            <li>Supporting copy emphasizing honest pricing</li>
+            <li>Checklist: No-obligation, Transparent, Same-day, Financing</li>
+            <li>Orange "Call" CTA + outline "Request Online" CTA</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4>Right Column — Form</h4>
+          <ul>
+            <li>Name + Phone (required, validated)</li>
+            <li>Service dropdown (8 services + Other)</li>
+            <li>Message textarea</li>
+            <li>Loading state with spinner</li>
+            <li>Success state with checkmark + reset</li>
+            <li>Error state with alert banner</li>
+          </ul>
+        </div>
+        <div class="info-card info-card-full">
+          <h4>Form Validation</h4>
+          <p>Client-side validation: Name required (trim), Phone required + 10-digit minimum (strips non-digits), Service selection required. Real-time error clearing on input change. Error states show red border + ring + inline error message. Disabled state during loading prevents double submission.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Section 15: Newsletter -->
+    <div class="component-card">
+      <div class="component-header">
+        <div class="component-icon">📧</div>
+        <div>
+          <p class="component-name">Newsletter Subscription</p>
+          <p class="component-file">components/sections/NewsletterSection.tsx</p>
+        </div>
+      </div>
+      <p class="text-sm text-gray mb-16">A dark gradient card with email subscription form, glass-style input field, and success confirmation. Captures leads for email marketing while providing value (tips & offers).</p>
+      <div class="info-grid">
+        <div class="info-card">
+          <h4>Design</h4>
+          <ul>
+            <li>Dark gradient card (#0F172A → #1E293B)</li>
+            <li>Glass input (bg-white/10, blur, border-white/20)</li>
+            <li>Orange "Subscribe" button with Send icon</li>
+            <li>Decorative blur orbs for depth</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4>Validation</h4>
+          <ul>
+            <li>Email regex validation</li>
+            <li>Loading spinner state</li>
+            <li>Success: Glass card with checkmark</li>
+            <li>"Subscribe another email" reset link</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Footer Preview -->
+    <div class="component-card">
+      <div class="component-header">
+        <div class="component-icon">📎</div>
+        <div>
+          <p class="component-name">Footer</p>
+          <p class="component-file">components/layout/Footer.tsx</p>
+        </div>
+      </div>
+      <p class="text-sm text-gray">Comprehensive 4-column footer with Company Info (logo, description, social icons), Quick Links (navigation), Services (6 service links), and Contact Us (phone, email, address, hours). Bottom bar: copyright + Privacy/Terms/Sitemap links. Dark background (#0F172A) with subtle white/60 text, blue-accent icons, and hover-to-primary social buttons. Social icons: Facebook, Instagram, X/Twitter, YouTube.</p>
+    </div>
+
+    <div class="highlight-box">
+      <h4>📐 Homepage Section Flow Summary</h4>
+      <p>Emergency Banner → Navbar → Hero (awareness) → Services (interest) → Why Choose Us (trust) → Stats (credibility) → Projects (proof) → Testimonials (social proof) → Emergency CTA (urgency) → FAQ (objection handling) → Tips (authority) → Financing (affordability) → Warranty (risk reduction) → Free Estimate (conversion) → Newsletter (retention) → Footer (navigation)</p>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>BlueFlow Plumbing — Website Portfolio</span>
+    <span>Page 10</span>
+  </div>
+</div>
+
+<!-- Homepage full screenshot -->
+<div class="page">
+  <div class="page-inner">
+    <p class="section-subtitle">Full Page View</p>
+    <h3 class="section-title">Homepage — Complete Desktop Screenshot</h3>
+    <p class="section-desc">The full homepage captured at 1920px width, showing all 13+ sections from hero to footer.</p>
+
+    <div class="screenshot-container">
+      <div class="screenshot-browser-bar">
+        <span class="browser-dot red"></span>
+        <span class="browser-dot yellow"></span>
+        <span class="browser-dot green"></span>
+        <span class="browser-url">🔒 blueflowplumbing.com</span>
+      </div>
+      <img src="portfolio-screenshots/homepage-desktop.png" alt="BlueFlow Homepage - Full Page Desktop" class="screenshot-img" style="max-height: 900px; object-fit: cover; object-position: top;" />
+    </div>
+    <p class="text-xs text-gray" style="text-align:center; margin-top:8px;">Homepage — Full Page (Desktop 1920px) — Scroll down in PDF for complete view</p>
+  </div>
+  <div class="page-footer">
+    <span>BlueFlow Plumbing — Website Portfolio</span>
+    <span>Page 11</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- CHAPTER 3: SERVICES -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-inner">
+    <div class="chapter-header">
+      <p class="chapter-number">Chapter 03</p>
+      <h2 class="chapter-title">Services Pages</h2>
+      <p class="chapter-desc">8 individual service pages, each with a consistent structure optimized for SEO and conversion.</p>
+    </div>
+
+    <p class="section-subtitle">Services Hub</p>
+    <h3 class="section-title">Services Listing Page (/services)</h3>
+    <p class="section-desc">A centralized services directory featuring a hero banner, the full 8-service grid, emergency CTA, and contact banner. Uses the same ServicesPreview component as the homepage.</p>
+
+    <div class="screenshot-container">
+      <div class="screenshot-browser-bar">
+        <span class="browser-dot red"></span>
+        <span class="browser-dot yellow"></span>
+        <span class="browser-dot green"></span>
+        <span class="browser-url">🔒 blueflowplumbing.com/services</span>
+      </div>
+      <img src="portfolio-screenshots/services-desktop-fold.png" alt="Services Page" class="screenshot-img" />
+    </div>
+
+    <div class="divider"></div>
+
+    <p class="section-subtitle">Service Detail Template</p>
+    <h3 class="section-title">Dynamic Service Pages (/services/[slug])</h3>
+    <p class="section-desc">Each service uses a consistent 4-section template generated from structured data. This ensures brand consistency while allowing unique content per service.</p>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <h4>Section 1: Service Hero</h4>
+        <ul>
+          <li>Blue gradient background with service image</li>
+          <li>Breadcrumb navigation</li>
+          <li>Emergency availability badge (if applicable)</li>
+          <li>Estimated time badge</li>
+          <li>Service title (H1) + description</li>
+          <li>"Call Now" + "Get Free Estimate" CTAs</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h4>Section 2: Service Details</h4>
+        <ul>
+          <li>Two-column: Description + Features (left), Benefits (right)</li>
+          <li>Benefits in numbered list with blue circles</li>
+          <li>Features with green checkmark icons</li>
+          <li>"About This Service" heading with detailed copy</li>
+          <li>Blue/5 background card for benefits section</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h4>Section 3: Process Steps</h4>
+        <ul>
+          <li>4-step process in horizontal card layout</li>
+          <li>Large step numbers (01, 02, 03, 04) at 15% opacity</li>
+          <li>Arrow connectors between steps (desktop only)</li>
+          <li>White cards with shadow on bg-background</li>
+          <li>Staggered scroll animation (100ms delay)</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h4>Section 4: Pricing + FAQ + CTA</h4>
+        <ul>
+          <li>Dark gradient pricing card with service-specific note</li>
+          <li>Reusable FAQ accordion with service-specific Q&As</li>
+          <li>FAQ JSON-LD schema for SEO</li>
+          <li>Dynamic ContactBanner with service name</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>BlueFlow Plumbing — Website Portfolio</span>
+    <span>Page 12</span>
+  </div>
+</div>
+
+<!-- Service Detail Pages continued -->
+<div class="page">
+  <div class="page-inner">
+    <p class="section-subtitle">Service Detail</p>
+    <h3 class="section-title">All 8 Service Pages</h3>
+    <p class="section-desc">Each service page is statically generated at build time using generateStaticParams(), ensuring fast page loads and excellent SEO indexing.</p>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Service</th>
+          <th>Emergency</th>
+          <th>Est. Time</th>
+          <th>Starting Price</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Drain Cleaning</strong></td><td>✅ 24/7</td><td>1–2 hours</td><td>$149</td></tr>
+        <tr><td><strong>Water Heater Installation</strong></td><td>✅ 24/7</td><td>2–6 hours</td><td>$899</td></tr>
+        <tr><td><strong>Leak Detection</strong></td><td>✅ 24/7</td><td>1–3 hours</td><td>$199</td></tr>
+        <tr><td><strong>Pipe Repair</strong></td><td>✅ 24/7</td><td>2–8 hours</td><td>$249</td></tr>
+        <tr><td><strong>Emergency Plumbing</strong></td><td>✅ 24/7</td><td>1–4 hours</td><td>$99</td></tr>
+        <tr><td><strong>Toilet Repair</strong></td><td>✅ 24/7</td><td>1–3 hours</td><td>$129</td></tr>
+        <tr><td><strong>Kitchen Plumbing</strong></td><td>❌</td><td>1–6 hours</td><td>$149</td></tr>
+        <tr><td><strong>Bathroom Plumbing</strong></td><td>❌</td><td>1–8 hours</td><td>$149</td></tr>
+      </tbody>
+    </table>
+
+    <div class="screenshots-duo">
+      <div class="screenshot-container">
+        <div class="screenshot-browser-bar">
+          <span class="browser-dot red"></span>
+          <span class="browser-dot yellow"></span>
+          <span class="browser-dot green"></span>
+          <span class="browser-url">🔒 blueflowplumbing.com/services/drain-cleaning</span>
+        </div>
+        <img src="portfolio-screenshots/service-drain-cleaning-desktop-fold.png" alt="Drain Cleaning Service Page" class="screenshot-img" />
+      </div>
+      <div class="mobile-frame">
+        <div class="mobile-screen">
+          <img src="portfolio-screenshots/service-drain-cleaning-mobile-fold.png" alt="Drain Cleaning Mobile" />
+        </div>
+      </div>
+    </div>
+    <p class="text-xs text-gray" style="text-align:center;">Drain Cleaning service page — Desktop (left) & Mobile (right)</p>
+
+    <div class="highlight-box" style="margin-top:20px;">
+      <h4>🔍 SEO Implementation per Service Page</h4>
+      <p>Each service page generates: unique <code>&lt;title&gt;</code> (e.g., "Drain Cleaning in Dallas, TX | BlueFlow Plumbing"), canonical URL, OpenGraph metadata with service image, Twitter card, Service JSON-LD schema, and FAQPage JSON-LD schema. All generated dynamically from the structured data in <code>services.ts</code>.</p>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>BlueFlow Plumbing — Website Portfolio</span>
+    <span>Page 13</span>
+  </div>
+</div>
+
+<!-- More service screenshots -->
+<div class="page">
+  <div class="page-inner">
+    <p class="section-subtitle">Service Screenshots</p>
+    <h3 class="section-title">Service Page Gallery</h3>
+
+    <div class="screenshot-container">
+      <div class="screenshot-browser-bar">
+        <span class="browser-dot red"></span>
+        <span class="browser-dot yellow"></span>
+        <span class="browser-dot green"></span>
+        <span class="browser-url">🔒 blueflowplumbing.com/services/water-heater-installation</span>
+      </div>
+      <img src="portfolio-screenshots/service-water-heater-desktop-fold.png" alt="Water Heater Installation Page" class="screenshot-img" />
+    </div>
+    <p class="text-xs text-gray" style="text-align:center; margin-top:6px;">Water Heater Installation — Desktop Above-the-Fold</p>
+
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-top:20px;">
+      <div class="screenshot-container">
+        <div class="screenshot-browser-bar">
+          <span class="browser-dot red"></span>
+          <span class="browser-dot yellow"></span>
+          <span class="browser-dot green"></span>
+          <span class="browser-url">🔒 .../leak-detection</span>
+        </div>
+        <img src="portfolio-screenshots/service-leak-detection-desktop-fold.png" alt="Leak Detection Page" class="screenshot-img" />
+      </div>
+      <div class="screenshot-container">
+        <div class="screenshot-browser-bar">
+          <span class="browser-dot red"></span>
+          <span class="browser-dot yellow"></span>
+          <span class="browser-dot green"></span>
+          <span class="browser-url">🔒 .../emergency-plumbing</span>
+        </div>
+        <img src="portfolio-screenshots/service-emergency-desktop-fold.png" alt="Emergency Plumbing Page" class="screenshot-img" />
+      </div>
+    </div>
+    <p class="text-xs text-gray" style="text-align:center; margin-top:6px;">Leak Detection (left) & Emergency Plumbing (right)</p>
+
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-top:20px;">
+      <div class="screenshot-container">
+        <div class="screenshot-browser-bar">
+          <span class="browser-dot red"></span>
+          <span class="browser-dot yellow"></span>
+          <span class="browser-dot green"></span>
+          <span class="browser-url">🔒 .../pipe-repair</span>
+        </div>
+        <img src="portfolio-screenshots/service-pipe-repair-desktop-fold.png" alt="Pipe Repair Page" class="screenshot-img" />
+      </div>
+      <div class="screenshot-container">
+        <div class="screenshot-browser-bar">
+          <span class="browser-dot red"></span>
+          <span class="browser-dot yellow"></span>
+          <span class="browser-dot green"></span>
+          <span class="browser-url">🔒 .../toilet-repair</span>
+        </div>
+        <img src="portfolio-screenshots/service-toilet-repair-desktop-fold.png" alt="Toilet Repair Page" class="screenshot-img" />
+      </div>
+    </div>
+    <p class="text-xs text-gray" style="text-align:center; margin-top:6px;">Pipe Repair (left) & Toilet Repair (right)</p>
+
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-top:20px;">
+      <div class="screenshot-container">
+        <div class="screenshot-browser-bar">
+          <span class="browser-dot red"></span>
+          <span class="browser-dot yellow"></span>
+          <span class="browser-dot green"></span>
+          <span class="browser-url">🔒 .../kitchen-plumbing</span>
+        </div>
+        <img src="portfolio-screenshots/service-kitchen-desktop-fold.png" alt="Kitchen Plumbing Page" class="screenshot-img" />
+      </div>
+      <div class="screenshot-container">
+        <div class="screenshot-browser-bar">
+          <span class="browser-dot red"></span>
+          <span class="browser-dot yellow"></span>
+          <span class="browser-dot green"></span>
+          <span class="browser-url">🔒 .../bathroom-plumbing</span>
+        </div>
+        <img src="portfolio-screenshots/service-bathroom-desktop-fold.png" alt="Bathroom Plumbing Page" class="screenshot-img" />
+      </div>
+    </div>
+    <p class="text-xs text-gray" style="text-align:center; margin-top:6px;">Kitchen Plumbing (left) & Bathroom Plumbing (right)</p>
+  </div>
+  <div class="page-footer">
+    <span>BlueFlow Plumbing — Website Portfolio</span>
+    <span>Page 14</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- CHAPTER 4: ABOUT PAGE -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-inner">
+    <div class="chapter-header">
+      <p class="chapter-number">Chapter 04</p>
+      <h2 class="chapter-title">About Page</h2>
+      <p class="chapter-desc">Building trust through storytelling, credentials, and social proof.</p>
+    </div>
+
+    <div class="screenshots-duo">
+      <div class="screenshot-container">
+        <div class="screenshot-browser-bar">
+          <span class="browser-dot red"></span>
+          <span class="browser-dot yellow"></span>
+          <span class="browser-dot green"></span>
+          <span class="browser-url">🔒 blueflowplumbing.com/about</span>
+        </div>
+        <img src="portfolio-screenshots/about-desktop-fold.png" alt="About Page" class="screenshot-img" />
+      </div>
+      <div class="mobile-frame">
+        <div class="mobile-screen">
+          <img src="portfolio-screenshots/about-mobile-fold.png" alt="About Mobile" />
+        </div>
+      </div>
+    </div>
+
+    <p class="section-desc">The About page features 8 sections designed to transform visitors from prospects into trusting customers. Each section addresses a different trust-building objective.</p>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <h4>1. Hero Banner</h4>
+        <p>Blue gradient hero with "About BlueFlow Plumbing" title, description text, and breadcrumb navigation. Uses the reusable AboutHero component.</p>
+      </div>
+      <div class="info-card">
+        <h4>2. Company Story</h4>
+        <p>Two-column layout: founding narrative on the left (3 paragraphs about Mike Johnson), plumbing team photo on the right. Followed by a 6-milestone timeline grid (2009–2024).</p>
+      </div>
+      <div class="info-card">
+        <h4>3. Mission & Vision</h4>
+        <p>Two side-by-side cards with Target and Eye icons. Mission: exceptional service commitment. Vision: most trusted plumbing company in Texas. Followed by 4 Core Values cards.</p>
+      </div>
+      <div class="info-card">
+        <h4>4. Core Values</h4>
+        <p>Integrity First, Reliability, Excellence, Customer Care — 4-column card grid. Each with an icon, title, and description in center-aligned layout.</p>
+      </div>
+      <div class="info-card">
+        <h4>5. Stats Section</h4>
+        <p>Same animated counter section as homepage — 15+ years, 12,500+ projects, 8,700+ customers, 4.9★ rating. Dark gradient background.</p>
+      </div>
+      <div class="info-card">
+        <h4>6. Certifications</h4>
+        <p>CertificationsSection component showcasing licensing, insurance, and professional affiliations. Builds credibility through verified credentials.</p>
+      </div>
+      <div class="info-card">
+        <h4>7. Trust Section + Testimonials</h4>
+        <p>TrustSection component followed by the same testimonials grid from homepage (with light background variant). Real customer reviews reinforce the story.</p>
+      </div>
+      <div class="info-card">
+        <h4>8. Contact Banner</h4>
+        <p>Custom CTA: "Join 8,700+ Happy Customers" — leverages specific customer count for social proof. Links to contact page.</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>BlueFlow Plumbing — Website Portfolio</span>
+    <span>Page 16</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- CHAPTER 5: CONTACT PAGE -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-inner">
+    <div class="chapter-header">
+      <p class="chapter-number">Chapter 05</p>
+      <h2 class="chapter-title">Contact Page</h2>
+      <p class="chapter-desc">The primary conversion endpoint — every UX decision here is designed to maximize completed form submissions and phone calls.</p>
+    </div>
+
+    <div class="screenshots-duo">
+      <div class="screenshot-container">
+        <div class="screenshot-browser-bar">
+          <span class="browser-dot red"></span>
+          <span class="browser-dot yellow"></span>
+          <span class="browser-dot green"></span>
+          <span class="browser-url">🔒 blueflowplumbing.com/contact</span>
+        </div>
+        <img src="portfolio-screenshots/contact-desktop-fold.png" alt="Contact Page" class="screenshot-img" />
+      </div>
+      <div class="mobile-frame">
+        <div class="mobile-screen">
+          <img src="portfolio-screenshots/contact-mobile-fold.png" alt="Contact Mobile" />
+        </div>
+      </div>
+    </div>
+
+    <div class="info-grid" style="margin-top:24px;">
+      <div class="info-card">
+        <h4>Contact Form (3/5 width)</h4>
+        <ul>
+          <li>7-field form: Name*, Phone*, Email, Service*, Date, Time, Message</li>
+          <li>Client-side validation with real-time error clearing</li>
+          <li>Loading state with spinner animation</li>
+          <li>Success state: green card + checkmark + "Send Another"</li>
+          <li>Error state: red alert banner with retry guidance</li>
+          <li>Disabled inputs during submission</li>
+          <li>Privacy policy notice below submit</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h4>Contact Info (2/5 width)</h4>
+        <ul>
+          <li>Phone: (214) 555-0198 with tel: link</li>
+          <li>Email: info@blueflowplumbing.com</li>
+          <li>Address: 4521 Oak Lawn Ave, Dallas, TX 75219</li>
+          <li>Hours: Mon–Sat 7AM–8PM, Sun Emergency Only</li>
+          <li>Blue accent icons for each info item</li>
+          <li>Google Maps embed (if applicable)</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h4>Service Area Section</h4>
+        <p>Lists all 16 DFW cities served. Reinforces local service area for SEO and helps visitors confirm coverage in their location.</p>
+      </div>
+      <div class="info-card">
+        <h4>Emergency CTA</h4>
+        <p>Same emergency CTA component as homepage. Provides a final urgent action point for visitors who prefer calling over form submission.</p>
+      </div>
+    </div>
+
+    <div class="highlight-box" style="margin-top:20px;">
+      <h4>📞 Multi-Channel Contact Strategy</h4>
+      <p>The contact page provides <strong>4 contact channels</strong>: Form submission (primary), Phone call (tel: link), Email (mailto: link), and Physical address. This accommodates different user preferences and urgency levels. Emergency visitors can call instantly; research-phase visitors can submit forms. The 5:3 column ratio prioritizes the form (higher-quality leads) while keeping direct contact info visible.</p>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>BlueFlow Plumbing — Website Portfolio</span>
+    <span>Page 18</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- CHAPTER 6: SHARED COMPONENTS -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-inner">
+    <div class="chapter-header">
+      <p class="chapter-number">Chapter 06</p>
+      <h2 class="chapter-title">Shared Components</h2>
+      <p class="chapter-desc">Reusable UI primitives and layout components that ensure consistency across the entire website.</p>
+    </div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Component</th>
+          <th>File</th>
+          <th>Type</th>
+          <th>Props</th>
+          <th>Usage</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Button</strong></td><td>ui/Button.tsx</td><td>UI Primitive</td><td>variant, size, href, icon, iconPosition, fullWidth, disabled</td><td>6 variants × 4 sizes</td></tr>
+        <tr><td><strong>Badge</strong></td><td>ui/Badge.tsx</td><td>UI Primitive</td><td>variant, icon, size</td><td>7 variants × 2 sizes</td></tr>
+        <tr><td><strong>Card</strong></td><td>ui/Card.tsx</td><td>UI Primitive</td><td>children, className</td><td>Wrapper component</td></tr>
+        <tr><td><strong>Accordion</strong></td><td>ui/Accordion.tsx</td><td>UI Primitive</td><td>items (FAQ[])</td><td>Single-open, animated</td></tr>
+        <tr><td><strong>SectionHeader</strong></td><td>ui/SectionHeader.tsx</td><td>UI Primitive</td><td>title, subtitle, description, centered, light</td><td>Used in every section</td></tr>
+        <tr><td><strong>Breadcrumb</strong></td><td>ui/Breadcrumb.tsx</td><td>UI Primitive</td><td>items, className</td><td>Service + About pages</td></tr>
+        <tr><td><strong>Container</strong></td><td>ui/Container.tsx</td><td>Layout</td><td>children, narrow, className</td><td>Max-width wrapper</td></tr>
+        <tr><td><strong>Counter</strong></td><td>ui/Counter.tsx</td><td>UI Primitive</td><td>end, suffix, decimals</td><td>Stats section</td></tr>
+        <tr><td><strong>StarRating</strong></td><td>ui/StarRating.tsx</td><td>UI Primitive</td><td>rating, size</td><td>Testimonials</td></tr>
+      </tbody>
+    </table>
+
+    <div class="divider"></div>
+
+    <p class="section-subtitle">Key Component: Button</p>
+    <h3 class="section-title" style="font-size:1.1rem;">6 Variants × 4 Sizes — Framer Motion Enhanced</h3>
+    <div class="info-grid">
+      <div class="info-card">
+        <h4>Button Variants</h4>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
+          <span class="tag" style="background:var(--primary);color:white;">Primary</span>
+          <span class="tag" style="background:var(--secondary);color:white;">Secondary</span>
+          <span class="tag" style="background:var(--accent);color:white;">Accent</span>
+          <span class="tag" style="border:2px solid var(--primary);color:var(--primary);">Outline</span>
+          <span class="tag" style="background:white;color:var(--primary);border:1px solid #e2e8f0;">White</span>
+          <span class="tag tag-dark">Ghost</span>
+        </div>
+      </div>
+      <div class="info-card">
+        <h4>Interactive Behavior</h4>
+        <ul>
+          <li>Hover: scale(1.02) via Framer Motion</li>
+          <li>Tap/Click: scale(0.98) press effect</li>
+          <li>Renders as &lt;Link&gt; when href is provided</li>
+          <li>Renders as &lt;button&gt; when onClick</li>
+          <li>Disabled: 50% opacity + not-allowed cursor</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <p class="section-subtitle">Layout Components</p>
+    <div class="info-grid">
+      <div class="info-card">
+        <h4>FloatingButtons</h4>
+        <p>Fixed bottom-right stack of 3 buttons: Back-to-Top (appears after 500px scroll), Contact (blue), Call (orange with pulse-glow animation). All use Framer Motion scale animations on hover/tap.</p>
+      </div>
+      <div class="info-card">
+        <h4>MobileNav</h4>
+        <p>Full-screen slide-in panel from right (85% width, max-sm). Backdrop blur overlay. Spring animation (damping:25, stiffness:200). Logo + nav links + phone/email/hours + orange CTA button.</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>BlueFlow Plumbing — Website Portfolio</span>
+    <span>Page 20</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- CHAPTER 7: DESIGN SYSTEM -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-inner">
+    <div class="chapter-header">
+      <p class="chapter-number">Chapter 07</p>
+      <h2 class="chapter-title">Design System</h2>
+      <p class="chapter-desc">Color palette, typography, spacing, shadows, animations, and visual tokens that power the entire website.</p>
+    </div>
+
+    <p class="section-subtitle">Colors</p>
+    <h3 class="section-title">Color Palette</h3>
+    <div class="color-swatches">
+      <div class="swatch"><div class="swatch-color" style="background:#0B63CE;"></div><div class="swatch-info"><p class="swatch-name">Primary</p><p class="swatch-hex">#0B63CE</p></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#094FA5;"></div><div class="swatch-info"><p class="swatch-name">Primary Dark</p><p class="swatch-hex">#094FA5</p></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#3A85DB;"></div><div class="swatch-info"><p class="swatch-name">Primary Light</p><p class="swatch-hex">#3A85DB</p></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#1D9BF0;"></div><div class="swatch-info"><p class="swatch-name">Secondary</p><p class="swatch-hex">#1D9BF0</p></div></div>
+    </div>
+    <div class="color-swatches">
+      <div class="swatch"><div class="swatch-color" style="background:#F97316;"></div><div class="swatch-info"><p class="swatch-name">Accent</p><p class="swatch-hex">#F97316</p></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#0F172A;"></div><div class="swatch-info"><p class="swatch-name">Dark</p><p class="swatch-hex">#0F172A</p></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#F8FAFC;"></div><div class="swatch-info"><p class="swatch-name">Background</p><p class="swatch-hex">#F8FAFC</p></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#22C55E;"></div><div class="swatch-info"><p class="swatch-name">Success</p><p class="swatch-hex">#22C55E</p></div></div>
+    </div>
+    <div class="color-swatches">
+      <div class="swatch"><div class="swatch-color" style="background:#EAB308;"></div><div class="swatch-info"><p class="swatch-name">Warning</p><p class="swatch-hex">#EAB308</p></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#EF4444;"></div><div class="swatch-info"><p class="swatch-name">Error</p><p class="swatch-hex">#EF4444</p></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#9CA3AF;"></div><div class="swatch-info"><p class="swatch-name">Medium Gray</p><p class="swatch-hex">#9CA3AF</p></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#E5E7EB;"></div><div class="swatch-info"><p class="swatch-name">Light Gray</p><p class="swatch-hex">#E5E7EB</p></div></div>
+    </div>
+
+    <div class="highlight-box" style="margin-top:16px;">
+      <h4>🎨 Color Strategy</h4>
+      <p><strong>Primary Blue (#0B63CE):</strong> Trust, reliability, professionalism — used for brand identity, icons, links, and interactive elements. <strong>Secondary Blue (#1D9BF0):</strong> Lighter variant for gradients and section subtitles. <strong>Accent Orange (#F97316):</strong> Urgency, action — exclusively used for CTAs, emergency elements, and conversion buttons. This deliberate separation ensures CTAs always stand out. <strong>Dark (#0F172A):</strong> Footer, gradient sections, pricing cards.</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <p class="section-subtitle">Typography</p>
+    <h3 class="section-title">Font System</h3>
+    <div class="info-grid">
+      <div class="info-card">
+        <h4 style="font-family: 'Outfit', sans-serif; font-size:1.2rem;">Outfit — Headings</h4>
+        <p>Weights: 400–900. Used for all h1–h6 elements. <code>letter-spacing: -0.02em</code>, <code>line-height: 1.2</code>. Loaded via <code>next/font/google</code> with <code>display: swap</code> for FOUT prevention.</p>
+      </div>
+      <div class="info-card">
+        <h4 style="font-family: 'Inter', sans-serif;">Inter — Body Text</h4>
+        <p>Weights: 300–900. Used for all body text, buttons, labels. <code>line-height: 1.7</code>. System UI fallback stack. Provides excellent readability at small sizes (14–16px).</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <p class="section-subtitle">Shadows & Effects</p>
+    <div class="info-grid">
+      <div class="info-card">
+        <h4>Card Shadows</h4>
+        <p><strong>Default:</strong> <code>0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.06)</code><br/>
+        <strong>Hover:</strong> <code>0 4px 6px rgba(0,0,0,0.04), 0 10px 30px rgba(0,0,0,0.1)</code><br/>
+        <strong>Large:</strong> <code>0 4px 6px rgba(0,0,0,0.05), 0 20px 50px rgba(0,0,0,0.12)</code></p>
+      </div>
+      <div class="info-card">
+        <h4>Animations (CSS)</h4>
+        <ul>
+          <li><strong>float:</strong> translateY(0 → -10px) 3s infinite</li>
+          <li><strong>pulse-glow:</strong> box-shadow pulse 2s (orange, for call button)</li>
+          <li><strong>shimmer:</strong> gradient sweep 2s infinite</li>
+          <li><strong>Glass:</strong> bg white/10, blur(10px), border white/20</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>BlueFlow Plumbing — Website Portfolio</span>
+    <span>Page 24</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- CHAPTER 8: RESPONSIVE DESIGN -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-inner">
+    <div class="chapter-header">
+      <p class="chapter-number">Chapter 08</p>
+      <h2 class="chapter-title">Responsive Design</h2>
+      <p class="chapter-desc">How every page adapts seamlessly across desktop, tablet, and mobile viewports.</p>
+    </div>
+
+    <p class="section-desc">The website uses Tailwind CSS 4's responsive utility classes with a mobile-first approach. Breakpoints: <code>sm: 640px</code>, <code>md: 768px</code>, <code>lg: 1024px</code>. Every component is designed to look and function perfectly at all viewport sizes.</p>
+
+    <div style="display:grid; grid-template-columns: 2fr 1fr 1fr; gap:16px; margin: 20px 0;">
+      <div>
+        <p class="text-xs fw-700 mb-8" style="text-align:center;">Desktop (1920px)</p>
+        <div class="screenshot-container">
+          <img src="portfolio-screenshots/homepage-desktop-fold.png" alt="Desktop" class="screenshot-img" />
+        </div>
+      </div>
+      <div>
+        <p class="text-xs fw-700 mb-8" style="text-align:center;">Mobile (375px)</p>
+        <div class="mobile-frame" style="max-width:100%;">
+          <div class="mobile-screen">
+            <img src="portfolio-screenshots/homepage-mobile-fold.png" alt="Mobile" />
+          </div>
+        </div>
+      </div>
+      <div>
+        <p class="text-xs fw-700 mb-8" style="text-align:center;">Mobile (375px)</p>
+        <div class="mobile-frame" style="max-width:100%;">
+          <div class="mobile-screen">
+            <img src="portfolio-screenshots/contact-mobile-fold.png" alt="Contact Mobile" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <p class="section-subtitle">Responsive Patterns</p>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Component</th>
+          <th>Desktop</th>
+          <th>Tablet</th>
+          <th>Mobile</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Navigation</strong></td><td>Horizontal links + CTA</td><td>Horizontal links</td><td>Hamburger → slide-in panel</td></tr>
+        <tr><td><strong>Hero</strong></td><td>90-100vh, 7xl text</td><td>5xl text</td><td>4xl text, full-width CTAs</td></tr>
+        <tr><td><strong>Services Grid</strong></td><td>4 columns</td><td>2 columns</td><td>1 column</td></tr>
+        <tr><td><strong>Why Choose Us</strong></td><td>3 columns</td><td>2 columns</td><td>1 column</td></tr>
+        <tr><td><strong>Stats</strong></td><td>4 columns</td><td>4 columns</td><td>2 columns</td></tr>
+        <tr><td><strong>Projects</strong></td><td>4 columns</td><td>2 columns</td><td>1 column</td></tr>
+        <tr><td><strong>Testimonials</strong></td><td>3 columns</td><td>2 columns</td><td>1 column</td></tr>
+        <tr><td><strong>Contact Form</strong></td><td>3:2 split (form:info)</td><td>3:2 split</td><td>Stacked (form first)</td></tr>
+        <tr><td><strong>Footer</strong></td><td>4 columns</td><td>2 columns</td><td>1 column</td></tr>
+        <tr><td><strong>Emergency Banner</strong></td><td>Full message + CTA</td><td>Full message</td><td>Abbreviated text</td></tr>
+      </tbody>
+    </table>
+
+    <div class="highlight-box" style="margin-top:20px;">
+      <h4>📱 Mobile-First Enhancements</h4>
+      <p><strong>Touch-Optimized:</strong> All tap targets ≥ 44px (WCAG 2.5.5). <strong>Scroll Lock:</strong> Body overflow hidden when mobile nav is open. <strong>Full-Width CTAs:</strong> Buttons expand to full width on mobile for easy thumb reach. <strong>Floating Buttons:</strong> Phone call and contact buttons are fixed bottom-right for constant accessibility. <strong>Scroll Behavior:</strong> smooth scroll via CSS for anchor navigation.</p>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>BlueFlow Plumbing — Website Portfolio</span>
+    <span>Page 27</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- CHAPTER 9: TECHNICAL HIGHLIGHTS -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-inner">
+    <div class="chapter-header">
+      <p class="chapter-number">Chapter 09</p>
+      <h2 class="chapter-title">Technical Highlights</h2>
+      <p class="chapter-desc">Next.js architecture, SEO implementation, accessibility, and animation system.</p>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <h4>⚡ Next.js 16 App Router</h4>
+        <ul>
+          <li>App Router with server components by default</li>
+          <li>Client components only where needed ('use client')</li>
+          <li>Static generation (SSG) for all pages</li>
+          <li>generateStaticParams for service pages</li>
+          <li>generateMetadata for dynamic SEO</li>
+          <li>Automatic code splitting per route</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h4>🎨 Tailwind CSS 4</h4>
+        <ul>
+          <li>@theme inline for custom design tokens</li>
+          <li>Custom color palette via CSS variables</li>
+          <li>@layer base, utilities for organized styles</li>
+          <li>Custom utility classes (glass, card-shadow, etc.)</li>
+          <li>PostCSS pipeline with @tailwindcss/postcss</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h4>🎭 Framer Motion Animations</h4>
+        <ul>
+          <li>Scroll-triggered entry animations (whileInView)</li>
+          <li>Staggered reveal with configurable delays</li>
+          <li>Spring physics for mobile nav (damping: 25)</li>
+          <li>AnimatePresence for mount/unmount transitions</li>
+          <li>Scale interactions on buttons (hover/tap)</li>
+          <li>viewport: {once: true} to animate only once</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h4>🔍 SEO Implementation</h4>
+        <ul>
+          <li>Unique title, description, canonical per page</li>
+          <li>OpenGraph + Twitter Card meta tags</li>
+          <li>JSON-LD: Plumber (global), Service, FAQPage</li>
+          <li>robots.ts + sitemap.ts auto-generation</li>
+          <li>Semantic HTML5 throughout</li>
+          <li>Single H1 per page with proper hierarchy</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h4>♿ Accessibility (A11y)</h4>
+        <ul>
+          <li>Semantic elements: nav, main, section, footer</li>
+          <li>ARIA labels on all interactive elements</li>
+          <li>aria-expanded on accordion + mobile nav</li>
+          <li>role="navigation", role="contentinfo", role="banner"</li>
+          <li>Focus-visible outlines (2px primary, offset 2px)</li>
+          <li>Color contrast ratios meet WCAG AA</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h4>📦 Bundle & Dependencies</h4>
+        <ul>
+          <li>React 19.2.4 (latest)</li>
+          <li>Next.js 16.2.9 (latest)</li>
+          <li>Framer Motion 12.42.0</li>
+          <li>Lucide React (tree-shakeable icons)</li>
+          <li>React Icons (social media icons)</li>
+          <li>TypeScript strict mode</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="highlight-box" style="margin-top:16px;">
+      <h4>🏗️ JSON-LD Structured Data (Global)</h4>
+      <p>The root layout injects a comprehensive <code>Plumber</code> schema with: business name, description, phone, email, address, geo coordinates, opening hours, aggregate rating (4.9/5, 500+ reviews), price range, area served (16 cities), and offer catalog (8 services). This rich structured data maximizes Google SERP feature eligibility including Knowledge Panel, rich snippets, and local pack.</p>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>BlueFlow Plumbing — Website Portfolio</span>
+    <span>Page 29</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- CHAPTER 10: PERFORMANCE -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-inner">
+    <div class="chapter-header">
+      <p class="chapter-number">Chapter 10</p>
+      <h2 class="chapter-title">Performance & Optimization</h2>
+      <p class="chapter-desc">Loading speed, image optimization, and Lighthouse-friendly practices.</p>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <h4>🖼️ Image Optimization</h4>
+        <ul>
+          <li>Next.js Image component with automatic WebP/AVIF</li>
+          <li>Responsive sizes attribute for optimal loading</li>
+          <li>Lazy loading by default (priority on hero only)</li>
+          <li>External images from Unsplash with quality parameter</li>
+          <li>CSS background images for decorative elements</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h4>⚡ Code Splitting</h4>
+        <ul>
+          <li>Automatic per-route code splitting (App Router)</li>
+          <li>'use client' boundary minimizes JS bundle</li>
+          <li>Server components render as static HTML</li>
+          <li>Only interactive components ship JS to client</li>
+          <li>Tree-shakeable icon imports (Lucide)</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h4>🔤 Font Optimization</h4>
+        <ul>
+          <li>next/font/google for Inter & Outfit</li>
+          <li>display: swap prevents FOIT</li>
+          <li>Font preloading at build time</li>
+          <li>CSS variable-based font application</li>
+          <li>Subset: latin only (reduces download size)</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h4>🚀 Rendering Strategy</h4>
+        <ul>
+          <li>Static Site Generation (SSG) for all pages</li>
+          <li>generateStaticParams pre-renders all service pages</li>
+          <li>Zero API calls at runtime (data embedded in bundle)</li>
+          <li>Instant navigation with Next.js prefetching</li>
+          <li>Smooth scrolling via CSS (not JS)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <h4>📊 Performance Architecture</h4>
+      <p>The website achieves fast load times through a static-first architecture: all pages are pre-rendered at build time with zero runtime data fetching. Client-side JavaScript is limited to interactive elements (scroll listeners, form validation, animations). The scroll event listeners use <code>{passive: true}</code> for optimal scroll performance. Framer Motion's <code>viewport: {once: true}</code> ensures scroll-triggered animations fire only once, eliminating re-render overhead.</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <p class="section-subtitle">CSS Architecture</p>
+    <h3 class="section-title" style="font-size:1.1rem;">globals.css — Layered Design Token System</h3>
+    <div class="code-block">
+<span class="code-comment">/* Design tokens via @theme inline (Tailwind CSS 4) */</span>
+<span class="code-keyword">@theme inline</span> {
+  --color-primary: <span class="code-string">#0B63CE</span>;
+  --color-accent:  <span class="code-string">#F97316</span>;
+  --font-sans:     <span class="code-string">'Inter', system-ui, sans-serif</span>;
+  --font-heading:  <span class="code-string">'Outfit', 'Inter', sans-serif</span>;
+}
+
+<span class="code-comment">/* Utility classes for consistent effects */</span>
+<span class="code-keyword">.glass</span> {
+  background: <span class="code-type">rgba(255,255,255,0.1)</span>;
+  backdrop-filter: <span class="code-type">blur(10px)</span>;
+  border: <span class="code-type">1px solid rgba(255,255,255,0.2)</span>;
+}
+
+<span class="code-keyword">.card-shadow</span> {
+  box-shadow: <span class="code-type">0 1px 3px rgba(0,0,0,0.04),
+              0 4px 12px rgba(0,0,0,0.06)</span>;
+}
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>BlueFlow Plumbing — Website Portfolio</span>
+    <span>Page 32</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- CHAPTER 11: CONVERSION STRATEGY -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-inner">
+    <div class="chapter-header">
+      <p class="chapter-number">Chapter 11</p>
+      <h2 class="chapter-title">Conversion Strategy</h2>
+      <p class="chapter-desc">How every design decision drives visitors toward becoming customers.</p>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <h4>📍 CTA Placement Strategy</h4>
+        <ul>
+          <li><strong>Emergency Banner:</strong> Persistent top-of-page (always visible)</li>
+          <li><strong>Navbar:</strong> "Get Free Estimate" button (always visible)</li>
+          <li><strong>Hero:</strong> Dual CTA (Call + Request Service)</li>
+          <li><strong>Mid-Page:</strong> Emergency CTA section</li>
+          <li><strong>Pre-Footer:</strong> Free Estimate form + Newsletter</li>
+          <li><strong>Floating:</strong> Phone + Contact buttons (fixed position)</li>
+          <li><strong>Footer:</strong> Contact info + Free Estimate link</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h4>🛡️ Trust Signals</h4>
+        <ul>
+          <li>4 trust badges in hero (Licensed, 4.9★, 30-min, 15yr)</li>
+          <li>6 "Why Choose Us" differentiators</li>
+          <li>4 animated stat counters</li>
+          <li>6 customer testimonials with star ratings</li>
+          <li>Google aggregate rating badge (4.9/5, 500+)</li>
+          <li>Certifications section on About page</li>
+          <li>Warranty guarantees (1yr, 2yr, 100%)</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h4>📋 Form Optimization</h4>
+        <ul>
+          <li><strong>Homepage form:</strong> 4 fields (low friction)</li>
+          <li><strong>Contact form:</strong> 7 fields (high quality leads)</li>
+          <li>Real-time validation (no submit-and-wait)</li>
+          <li>Success confirmation with clear next steps</li>
+          <li>"1 business hour" response promise</li>
+          <li>Service dropdown pre-qualifies leads</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h4>📱 Mobile Conversion</h4>
+        <ul>
+          <li>One-tap phone call (tel: links everywhere)</li>
+          <li>Full-width CTA buttons on mobile</li>
+          <li>Floating call button with pulse animation</li>
+          <li>Simplified emergency banner on small screens</li>
+          <li>Touch-optimized form inputs (large targets)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="highlight-box" style="margin-top:16px;">
+      <h4>🔄 Visitor-to-Customer Funnel</h4>
+      <p><strong>Stage 1 — Awareness:</strong> SEO-driven organic traffic, emergency search intent capture. <strong>Stage 2 — Interest:</strong> Services grid, expert tips, project showcase. <strong>Stage 3 — Trust:</strong> Testimonials, stats, certifications, warranty. <strong>Stage 4 — Decision:</strong> Pricing transparency, financing options, FAQ answers. <strong>Stage 5 — Action:</strong> Call button, contact form, free estimate form. Every section on the homepage maps to one of these stages, creating a smooth persuasion flow from top to bottom.</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <p class="section-subtitle">Color Psychology in CTAs</p>
+    <div class="info-grid">
+      <div class="info-card info-card-full">
+        <h4>🎯 Strategic Color Usage</h4>
+        <p><strong style="color:#F97316;">Orange (#F97316)</strong> is used exclusively for primary CTAs — Call Now, Get Free Estimate, Subscribe. This creates visual consistency: users learn that orange = action. <strong style="color:#0B63CE;">Blue (#0B63CE)</strong> is used for informational links, secondary actions, and Learn More. <strong style="color:#FFFFFF; background:#0F172A; padding:2px 6px; border-radius:4px;">White on Dark</strong> is used for secondary CTAs in gradient sections. This three-tier hierarchy ensures the highest-value actions always have maximum visual prominence.</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>BlueFlow Plumbing — Website Portfolio</span>
+    <span>Page 34</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- CHAPTER 12: FINAL SHOWCASE -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-inner">
+    <div class="chapter-header" style="background: linear-gradient(135deg, var(--dark) 0%, var(--dark-light) 100%);">
+      <p class="chapter-number" style="color:var(--accent);">Chapter 12</p>
+      <h2 class="chapter-title">Final Showcase</h2>
+      <p class="chapter-desc">A premium gallery of the finished website across devices.</p>
+    </div>
+
+    <p class="section-subtitle">Desktop Experience</p>
+    <h3 class="section-title">Full Desktop Views</h3>
+
+    <div class="screenshot-container">
+      <div class="screenshot-browser-bar">
+        <span class="browser-dot red"></span>
+        <span class="browser-dot yellow"></span>
+        <span class="browser-dot green"></span>
+        <span class="browser-url">🔒 blueflowplumbing.com</span>
+      </div>
+      <img src="portfolio-screenshots/homepage-desktop-fold.png" alt="Homepage Desktop" class="screenshot-img" />
+    </div>
+    <p class="text-xs text-gray" style="text-align:center; margin-top:6px;">Homepage — Desktop View</p>
+
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-top:20px;">
+      <div class="screenshot-container">
+        <div class="screenshot-browser-bar">
+          <span class="browser-dot red"></span>
+          <span class="browser-dot yellow"></span>
+          <span class="browser-dot green"></span>
+          <span class="browser-url">🔒 .../about</span>
+        </div>
+        <img src="portfolio-screenshots/about-desktop-fold.png" alt="About Desktop" class="screenshot-img" />
+      </div>
+      <div class="screenshot-container">
+        <div class="screenshot-browser-bar">
+          <span class="browser-dot red"></span>
+          <span class="browser-dot yellow"></span>
+          <span class="browser-dot green"></span>
+          <span class="browser-url">🔒 .../contact</span>
+        </div>
+        <img src="portfolio-screenshots/contact-desktop-fold.png" alt="Contact Desktop" class="screenshot-img" />
+      </div>
+    </div>
+    <p class="text-xs text-gray" style="text-align:center; margin-top:6px;">About Page (left) & Contact Page (right)</p>
+  </div>
+  <div class="page-footer">
+    <span>BlueFlow Plumbing — Website Portfolio</span>
+    <span>Page 36</span>
+  </div>
+</div>
+
+<!-- Final Showcase: Mobile Gallery -->
+<div class="page">
+  <div class="page-inner">
+    <p class="section-subtitle">Mobile Experience</p>
+    <h3 class="section-title">Mobile Views (375px × 812px @2x)</h3>
+
+    <div style="display:flex; gap:24px; justify-content:center; margin: 30px 0;">
+      <div style="text-align:center;">
+        <div class="mobile-frame">
+          <div class="mobile-screen">
+            <img src="portfolio-screenshots/homepage-mobile-fold.png" alt="Homepage Mobile" />
+          </div>
+        </div>
+        <p class="text-xs fw-600 mt-8">Homepage</p>
+      </div>
+      <div style="text-align:center;">
+        <div class="mobile-frame">
+          <div class="mobile-screen">
+            <img src="portfolio-screenshots/about-mobile-fold.png" alt="About Mobile" />
+          </div>
+        </div>
+        <p class="text-xs fw-600 mt-8">About</p>
+      </div>
+      <div style="text-align:center;">
+        <div class="mobile-frame">
+          <div class="mobile-screen">
+            <img src="portfolio-screenshots/services-mobile-fold.png" alt="Services Mobile" />
+          </div>
+        </div>
+        <p class="text-xs fw-600 mt-8">Services</p>
+      </div>
+      <div style="text-align:center;">
+        <div class="mobile-frame">
+          <div class="mobile-screen">
+            <img src="portfolio-screenshots/contact-mobile-fold.png" alt="Contact Mobile" />
+          </div>
+        </div>
+        <p class="text-xs fw-600 mt-8">Contact</p>
+      </div>
+    </div>
+
+    <div class="divider-gradient"></div>
+
+    <div style="display:flex; gap:24px; justify-content:center; margin: 30px 0;">
+      <div style="text-align:center;">
+        <div class="mobile-frame">
+          <div class="mobile-screen">
+            <img src="portfolio-screenshots/service-drain-cleaning-mobile-fold.png" alt="Drain Cleaning Mobile" />
+          </div>
+        </div>
+        <p class="text-xs fw-600 mt-8">Drain Cleaning</p>
+      </div>
+      <div style="text-align:center;">
+        <div class="mobile-frame">
+          <div class="mobile-screen">
+            <img src="portfolio-screenshots/service-emergency-mobile-fold.png" alt="Emergency Mobile" />
+          </div>
+        </div>
+        <p class="text-xs fw-600 mt-8">Emergency</p>
+      </div>
+      <div style="text-align:center;">
+        <div class="mobile-frame">
+          <div class="mobile-screen">
+            <img src="portfolio-screenshots/service-water-heater-mobile-fold.png" alt="Water Heater Mobile" />
+          </div>
+        </div>
+        <p class="text-xs fw-600 mt-8">Water Heater</p>
+      </div>
+      <div style="text-align:center;">
+        <div class="mobile-frame">
+          <div class="mobile-screen">
+            <img src="portfolio-screenshots/service-leak-detection-mobile-fold.png" alt="Leak Detection Mobile" />
+          </div>
+        </div>
+        <p class="text-xs fw-600 mt-8">Leak Detection</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>BlueFlow Plumbing — Website Portfolio</span>
+    <span>Page 37</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- CLOSING PAGE -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="page cover" style="min-height:297mm;">
+  <div class="cover-content">
+    <div class="cover-logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
+    </div>
+    <h1>Blue<span>Flow</span></h1>
+    <p class="cover-subtitle">Plumbing</p>
+    <div class="cover-divider"></div>
+    <p class="cover-doc-title">Thank You</p>
+    <p class="cover-doc-desc">This portfolio document provides a comprehensive overview of the BlueFlow Plumbing website's design, architecture, and conversion strategy. Every decision — from color choices to component architecture — serves the ultimate goal of helping Dallas homeowners find and trust their plumber.</p>
+    <div style="margin-top:40px;">
+      <div class="cover-badge">
+        <span class="dot"></span>
+        blueflowplumbing.com
+      </div>
+    </div>
+    <div class="cover-meta" style="margin-top:32px;">
+      <span>BlueFlow Plumbing</span>
+      <span>(214) 555-0198</span>
+      <span>Dallas, TX 75219</span>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
