@@ -50,7 +50,7 @@ export default function CompanyStory() {
             <div
               className="absolute inset-0 bg-cover bg-center"
               style={{
-                backgroundImage: `url("https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=800&q=80")`,
+                backgroundImage: `url("https://images.unsplash.com/photo-1746095792963-74106bae8658?w=800&q=80")`,
               }}
             />
             <div className="absolute inset-0 bg-primary/10" />

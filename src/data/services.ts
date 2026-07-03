@@ -9,7 +9,7 @@ export const services: Service[] = [
     description:
       'Clogged drains can bring your daily routine to a grinding halt. At BlueFlow Plumbing, we use advanced hydro-jetting and motorized drain snake technology to clear even the toughest blockages. Whether it\'s a slow kitchen sink, a backed-up shower drain, or a main sewer line clog, our licensed plumbers diagnose the problem fast and restore full flow — guaranteed.',
     icon: 'Waves',
-    image: 'https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1749532125405-70950966b0e5?w=800&q=80',
     benefits: [
       'Eliminates stubborn clogs and slow drains',
       'Prevents costly water damage from backups',
@@ -49,7 +49,7 @@ export const services: Service[] = [
     description:
       'Whether you\'re upgrading to a high-efficiency tankless water heater or replacing an aging tank unit, BlueFlow Plumbing delivers expert installation with a focus on energy savings and long-term reliability. We carry top brands including Rheem, Bradford White, and Rinnai, and our installations include a comprehensive warranty and post-install inspection.',
     icon: 'Flame',
-    image: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1620653713380-7a34b773fef8?w=800&q=80',
     benefits: [
       'Lower energy bills with efficient models',
       'Endless hot water with tankless options',
@@ -89,7 +89,7 @@ export const services: Service[] = [
     description:
       'Hidden leaks can cause thousands of dollars in damage before you even notice them. BlueFlow Plumbing uses cutting-edge thermal imaging cameras, acoustic listening devices, and pressure testing equipment to pinpoint leaks behind walls, under slabs, and in underground pipes — without destructive excavation. Early detection saves you money and protects your home.',
     icon: 'Search',
-    image: 'https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1542013936693-884638332954?w=800&q=80',
     benefits: [
       'Non-invasive detection technology',
       'Prevents costly water damage',
@@ -129,7 +129,7 @@ export const services: Service[] = [
     description:
       'From pinhole leaks to burst pipes, BlueFlow Plumbing handles all types of pipe repair with speed and precision. We work with copper, PVC, PEX, galvanized, and cast iron pipes, using trenchless repair technology when possible to minimize disruption to your home. Our pipe repairs come with a comprehensive warranty and are performed to exceed local building codes.',
     icon: 'Wrench',
-    image: 'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1676210133055-eab6ef033ce3?w=800&q=80',
     benefits: [
       'Fast response to prevent water damage',
       'Trenchless repair options available',
@@ -169,7 +169,7 @@ export const services: Service[] = [
     description:
       'Plumbing emergencies don\'t wait for business hours, and neither do we. BlueFlow Plumbing\'s emergency team is available 24 hours a day, 7 days a week, 365 days a year. With a guaranteed 30-minute response time in the Dallas area, we\'ll have a licensed plumber at your door fast to stop the damage and make permanent repairs — not temporary fixes.',
     icon: 'Siren',
-    image: 'https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1569215736395-c72875f5679e?w=800&q=80',
     benefits: [
       'Available 24/7, including holidays',
       '30-minute guaranteed response time',
@@ -209,7 +209,7 @@ export const services: Service[] = [
     description:
       'A malfunctioning toilet is more than an inconvenience — it can waste hundreds of gallons of water and create unhygienic conditions. BlueFlow Plumbing handles every toilet issue from running toilets and weak flushes to complete replacements. We carry a wide selection of high-efficiency toilets from top brands and ensure every installation is leak-free and code-compliant.',
     icon: 'Bath',
-    image: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1676210134050-6f12c6898395?w=800&q=80',
     benefits: [
       'Fix running, leaking, or clogged toilets',
       'High-efficiency toilet upgrades',
@@ -249,7 +249,7 @@ export const services: Service[] = [
     description:
       'Your kitchen is the heart of your home, and its plumbing needs to work flawlessly. BlueFlow Plumbing provides comprehensive kitchen plumbing services including faucet installation, sink replacement, garbage disposal repair, dishwasher hookup, and gas line connections for stoves. We specialize in kitchen remodel plumbing, ensuring every fixture is installed perfectly and functions reliably.',
     icon: 'ChefHat',
-    image: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1661045327753-3f2a047d00a4?w=800&q=80',
     benefits: [
       'Complete kitchen plumbing solutions',
       'Faucet and sink installation',
@@ -289,7 +289,7 @@ export const services: Service[] = [
     description:
       'Transform your bathroom with BlueFlow Plumbing\'s expert bathroom plumbing services. From leaky faucets and running toilets to complete bathroom remodel plumbing, shower valve replacements, and bathtub installations, our team handles it all. We work with all fixture brands and specialize in creating beautiful, functional bathrooms that add value to your home.',
     icon: 'ShowerHead',
-    image: 'https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1566446896748-6075a87760c1?w=800&q=80',
     benefits: [
       'Complete bathroom plumbing services',
       'Shower and bathtub installation',

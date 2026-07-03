@@ -18,7 +18,7 @@ export default function AboutHero({ title, description, breadcrumbs }: AboutHero
       <div
         className="absolute inset-0 opacity-10"
         style={{
-          backgroundImage: `url("https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1920&q=80")`,
+          backgroundImage: `url("https://images.unsplash.com/photo-1503789146722-cf137a3c0fea?w=1920&q=80")`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}

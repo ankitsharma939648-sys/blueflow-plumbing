@@ -30,7 +30,7 @@ export default function Hero() {
       <div
         className="absolute inset-0 opacity-20"
         style={{
-          backgroundImage: `url("https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=1920&q=80")`,
+          backgroundImage: `url("https://images.unsplash.com/photo-1676210134188-4c05dd172f89?w=1920&q=80")`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}

@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     images: [
       {
-        url: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=1200&q=80",
+        url: "https://images.unsplash.com/photo-1676210134188-4c05dd172f89?w=1200&q=80",
         width: 1200,
         height: 630,
         alt: "BlueFlow Plumbing - Trusted Plumber in Dallas, TX",
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteConfig.title,
     description: siteConfig.description,
-    images: ["https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=1200&q=80"],
+    images: ["https://images.unsplash.com/photo-1676210134188-4c05dd172f89?w=1200&q=80"],
   },
   robots: {
     index: true,
@@ -115,7 +115,7 @@ const jsonLd = {
     bestRating: "5",
   },
   priceRange: "$$",
-  image: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=1200&q=80",
+  image: "https://images.unsplash.com/photo-1676210134188-4c05dd172f89?w=1200&q=80",
   areaServed: company.serviceAreas.map((area) => ({
     "@type": "City",
     name: area,
