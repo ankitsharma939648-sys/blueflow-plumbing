@@ -95,6 +95,14 @@ export interface Project {
   description: string;
 }
 
+export interface BlogSection {
+  heading?: string;
+  paragraphs: string[];
+  listTitle?: string;
+  list?: string[];
+  type?: 'default' | 'warning' | 'tip';
+}
+
 export interface Tip {
   id: number;
   title: string;
@@ -103,6 +111,13 @@ export interface Tip {
   date: string;
   readTime: string;
   slug: string;
+  category: string;
+  author: {
+    name: string;
+    role: string;
+    avatar: string;
+  };
+  content: BlogSection[];
 }
 
 export interface TimelineEvent {

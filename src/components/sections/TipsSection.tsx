@@ -2,15 +2,16 @@
 
 import React from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ArrowRight, Clock } from 'lucide-react';
 import SectionHeader from '@/components/ui/SectionHeader';
 import Container from '@/components/ui/Container';
-import { tips } from '@/data/faqs';
+import { tips, slugify } from '@/data/faqs';
 
 export default function TipsSection() {
   return (
-    <section className="py-20 lg:py-28 bg-background" aria-label="Plumbing Tips">
+    <section id="blog" className="py-20 lg:py-28 bg-background" aria-label="Plumbing Tips">
       <Container>
         <SectionHeader
           subtitle="Expert Tips"
@@ -29,13 +30,15 @@ export default function TipsSection() {
               className="group bg-white rounded-2xl overflow-hidden card-shadow hover:card-shadow-hover transition-all duration-300 hover:-translate-y-1"
             >
               <div className="aspect-[16/10] relative overflow-hidden">
-                <Image
-                  src={tip.image}
-                  alt={tip.title}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                />
+                <Link href={`/blog/${slugify(tip.title)}`} className="relative block w-full h-full">
+                  <Image
+                    src={tip.image}
+                    alt={tip.title}
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                  />
+                </Link>
               </div>
               <div className="p-6">
                 <div className="flex items-center gap-3 text-xs text-medium-gray mb-3">
@@ -46,12 +49,17 @@ export default function TipsSection() {
                   </span>
                 </div>
                 <h3 className="text-lg font-bold text-dark mb-3 group-hover:text-primary transition-colors leading-snug">
-                  {tip.title}
+                  <Link href={`/blog/${slugify(tip.title)}`}>
+                    {tip.title}
+                  </Link>
                 </h3>
                 <p className="text-medium-gray text-sm leading-relaxed mb-4">{tip.excerpt}</p>
-                <span className="inline-flex items-center gap-1.5 text-primary text-sm font-semibold group-hover:gap-2.5 transition-all">
+                <Link
+                  href={`/blog/${slugify(tip.title)}`}
+                  className="inline-flex items-center gap-1.5 text-primary text-sm font-semibold group-hover:gap-2.5 transition-all"
+                >
                   Read More <ArrowRight className="w-4 h-4" />
-                </span>
+                </Link>
               </div>
             </motion.article>
           ))}
